@@ -1,0 +1,20 @@
+#Home {
+    font-size: 50px;
+    margin-bottom: 50px;
+}
+hr {
+    width: 70%;
+    margin-inline-start: 0;
+}
+.today {
+    font-weight: bold;
+}
+.announcementGrp a{
+    color: black;
+    cursor: pointer;
+    text-decoration: underline;
+}
+.modal-body{
+    font-weight: 100;
+    color: #353535;
+}
