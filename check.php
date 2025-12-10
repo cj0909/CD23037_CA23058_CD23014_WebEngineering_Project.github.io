@@ -16,6 +16,11 @@ if (isset($_POST['submitButton'])){ //check whether is clicked
     // Check result
     if ($result->num_rows > 0) {
         $_SESSION["Login"] = "YES";
+
+        $row = $result->fetch_assoc(); //to store the entire row
+
+        $_SESSION["userName"] = $row["userName"];
+        
         if ($role == "student") {
             header("Location: studHome.php");
             exit();
