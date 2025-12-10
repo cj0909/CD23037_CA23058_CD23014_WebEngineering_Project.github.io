@@ -18,6 +18,24 @@ include 'adminLayout.php';
             <p class="number">Percentage here</p>
         </div>
     </div>
+    <div class="dashboard-container">
+        <div class="number-container">
+            <p class="desc">Total users created</p>
+            <p class="number">Number here</p>
+        </div>
+        <div class="number-container">
+            <p class="desc">Users waiting for registration</p>
+            <p class="number">Number here</p>
+        </div>
+    </div>
+    <div class="dashboard-container">
+        <div class="number-container">
+            <p class="desc">Monthly available parking spaces</p>
+        </div>
+        <div class="number-container">
+            <p class="desc">Users according to programme</p>
+        </div>
+    </div>
 </main>
 </div>
 </body>
