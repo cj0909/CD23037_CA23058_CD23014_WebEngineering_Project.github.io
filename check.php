@@ -4,60 +4,32 @@ include 'FKParkConnection.php';
 
 if (isset($_POST['submitButton'])){ //check whether is clicked
     $role = $_POST ['userRole'];
-    $matric = $_POST ['matricNo'];
+    $id = $_POST ['userID'];
     $password = $_POST ['userPassword'];
 
-    if ($role == 'student'){
-        $sql = "SELECT * FROM student WHERE matricNo = ? AND userPassword = ?";
-        $stmt = $conn->prepare($sql);
-        $stmt->bind_param("ss", $matric, $password);
-        $stmt->execute();
-        $result = $stmt->get_result();
+    $sql = "SELECT * FROM user WHERE userID = ? AND userPassword = ? AND userRole = ?";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("sss", $id, $password, $role);
+    $stmt->execute();
+    $result = $stmt->get_result();
 
-        // Check result
-        if ($result->num_rows > 0) {
-            $_SESSION["Login"] = "YES";
+    // Check result
+    if ($result->num_rows > 0) {
+        $_SESSION["Login"] = "YES";
+        if ($role == "student") {
             header("Location: studHome.php");
             exit();
-        } else {
-            $_SESSION["Login"] = "NO";
-            header("Location: login.php");
-            exit();
-        }
-    } else if ($role == 'administrator'){
-        $sql = "SELECT * FROM administrator WHERE adminNo = ? AND userPassword = ?";
-        $stmt = $conn->prepare($sql);
-        $stmt->bind_param("ss", $matric, $password);
-        $stmt->execute();
-        $result = $stmt->get_result();
-
-        // Check result
-        if ($result->num_rows > 0) {
-            $_SESSION["Login"] = "YES";
+        }else if ($role == "administrator") {
             header("Location: adminDashboard.php");
             exit();
-        } else {
-            $_SESSION["Login"] = "NO";
-            header("Location: login.php");
-            exit();
-        }
-    } else if ($role == "smu"){
-        $sql = "SELECT * FROM smu WHERE staffNo = ? AND userPassword = ?";
-        $stmt = $conn->prepare($sql);
-        $stmt->bind_param("ss", $matric, $password);
-        $stmt->execute();
-        $result = $stmt->get_result();
-
-        // Check result
-        if ($result->num_rows > 0) {
-            $_SESSION["Login"] = "YES";
+        }else if ($role == "smu") {
             header("Location: smuDashboard.php");
             exit();
-        } else {
-            $_SESSION["Login"] = "NO";
-            header("Location: login.php");
-            exit();
         }
+    } else {
+        $_SESSION["Login"] = "NO";
+        header("Location: login.php");
+        exit();
     }
 }
 
