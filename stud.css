@@ -21,10 +21,14 @@ hr {
 li {
     margin: 15px;
 }
-.modal-body table th, .modal-body table td {
+.modal-body table th, .modal-body table td, .profileTable th, .profileTable td {
     padding: 10px;
     text-align: left;
+    /* border: 1px solid black; */
     vertical-align: top;
+}
+.bigScreenTable td {
+    padding-right: 400px;
 }
 .btn-secondary {
     color: white;
