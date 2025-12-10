@@ -1,5 +1,5 @@
 <?php
-$title = "Profile";
+$title = "Edit Profile";
 include 'studLayout.php';
 ?>
 <!-- include your additional css file here, delete if you no need -->
