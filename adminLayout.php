@@ -1,7 +1,7 @@
 <?php 
 session_start(); 
 if ($_SESSION["Login"] != "YES") {
-    header("Location: login.php");
+    header("Location: C:\xampp\htdocs\BCS2243\Project\WebEngineering\login.php");
 }
 ?>
 <!DOCTYPE html>
