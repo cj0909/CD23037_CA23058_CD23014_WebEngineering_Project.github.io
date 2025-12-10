@@ -21,12 +21,11 @@ hr {
 li {
     margin: 15px;
 }
-th,td {
+.modal-body table th, .modal-body table td {
     padding: 10px;
     text-align: left;
     vertical-align: top;
 }
-
 .btn-secondary {
     color: white;
     background-color: #1e88e5;
@@ -34,7 +33,6 @@ th,td {
     border-radius: 20px;
     padding: 10px 20px;
 }
-
 .btn-secondary:hover {
     background-color: white;
     color: #1e88e5;
