@@ -48,7 +48,10 @@ include 'studLayout.php';
                     <td colspan="3"><?php echo $_SESSION["userAddress"]; ?></td>
                 </tr>
             </table>
-            <?php include 'profileButton.html' ?>
+            <div class="profileButton">
+                <button type="button" class="btn-secondary" onclick="window.location.href='studEditProfile.php'">Edit Profile</button>
+                <button type="button" class="btn-secondary" onclick="window.location.href='studChangePassword.php'">Change Password</button>
+            </div>
         </main>
     </div>
 </body>
