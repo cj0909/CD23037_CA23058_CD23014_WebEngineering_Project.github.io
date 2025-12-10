@@ -1,8 +1,8 @@
 <?php 
-session_start(); 
-if ($_SESSION["Login"] != "YES") {
-    header("Location: login.php");
-}
+// session_start(); 
+// if ($_SESSION["Login"] != "YES") {
+//     header("Location: login.php");
+// }
 ?>
 <!DOCTYPE html>
 <html lang="en">
