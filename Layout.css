@@ -96,3 +96,9 @@ main {
     overflow-x: auto;
     height: 100%;
 }
+.avatar {
+    background-color: #1a83b7;
+    border-radius: 100%;
+    color: white;
+    width: 45px;
+}
