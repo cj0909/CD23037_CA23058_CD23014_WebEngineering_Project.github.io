@@ -112,10 +112,10 @@ session_start();
             <table>
                 <tr>
                     <th>
-                        <label for="matricInput"><img src="imageLib/person.png" alt="Username" width="100%"></label>
+                        <label for="idInput"><img src="imageLib/person.png" alt="Username" width="100%"></label>
                     </th>
                     <td>
-                        <input type="text" id="matricInput" name="matricNo" placeholder="CA12345" required>
+                        <input type="text" id="idInput" name="userID" placeholder="CA12345" required>
                     </td>
                 </tr>
                 <tr>

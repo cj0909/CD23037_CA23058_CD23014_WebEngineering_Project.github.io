@@ -23,8 +23,12 @@ if ($_SESSION["Login"] != "YES") {
         <div id="topRight">
             <table>
                 <tr>
-                    <th rowspan="2">avatar</th>
-                    <td>username</td>
+                    <th rowspan="2" class="avatar">
+                        <?php
+                        echo strtoupper(substr($_SESSION["userName"], 0, 1));
+                        ?>
+                    </th>
+                    <td><?php echo $_SESSION["userName"];?></td>
                     <th rowspan="2"><a href="logout.php"><img src="imageLib/log-out.png" width="20px"></a></th>
                 </tr>
                 <tr>
@@ -35,8 +39,8 @@ if ($_SESSION["Login"] != "YES") {
     </header>
     <div class="flexCont">
         <div class="sideMenu">
-            <a href="studHome.php" class="menu">Home</a>
-            <a class="menu">Profile</a>
+            <a href="studHome.php" class="menu" id="Home">Home</a>
+            <a href="studProfile.php" class="menu" id="Profile">Profile</a>
             <a class="menu expand">Vehicle  <img src="imageLib/down.png" width="10px"></a>
             <div class="submenuGrp">
                 <a class="submenu">Register vehicle</a>
