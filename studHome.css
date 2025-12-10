@@ -6,7 +6,7 @@ hr {
     width: 70%;
     margin-inline-start: 0;
 }
-.today {
+.bold {
     font-weight: bold;
 }
 .announcementGrp a{
@@ -17,4 +17,26 @@ hr {
 .modal-body{
     font-weight: 100;
     color: #353535;
+}
+li {
+    margin: 15px;
+}
+th,td {
+    padding: 10px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.btn-secondary {
+    color: white;
+    background-color: #1e88e5;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 20px;
+}
+
+.btn-secondary:hover {
+    background-color: white;
+    color: #1e88e5;
+    border: 1px solid #1a83b7;
 }
