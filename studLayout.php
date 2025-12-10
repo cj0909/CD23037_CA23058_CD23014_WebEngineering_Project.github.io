@@ -28,7 +28,7 @@ if ($_SESSION["Login"] != "YES") {
                         echo strtoupper(substr($_SESSION["userName"], 0, 1));
                         ?>
                     </th>
-                    <td><?php echo $_SESSION["userName"];?></td>
+                    <td><a href="studProfile.php" id="topRightName"><?php echo $_SESSION["userName"];?></a></td>
                     <th rowspan="2"><a href="logout.php"><img src="imageLib/log-out.png" width="20px"></a></th>
                 </tr>
                 <tr>

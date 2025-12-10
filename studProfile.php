@@ -47,6 +47,8 @@ include 'studLayout.php';
                     <th>Address</th>
                     <td colspan="3"><?php echo $_SESSION["userAddress"]; ?></td>
                 </tr>
+            </table>
+            <?php include 'profileButton.html' ?>
         </main>
     </div>
 </body>

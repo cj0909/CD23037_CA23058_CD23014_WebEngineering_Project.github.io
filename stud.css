@@ -36,9 +36,16 @@ li {
     border: none;
     border-radius: 20px;
     padding: 10px 20px;
+    cursor: pointer;
+    margin-left: 20px;
+    margin-top: 10px;
 }
 .btn-secondary:hover {
     background-color: white;
     color: #1e88e5;
     border: 1px solid #1a83b7;
+}
+.profileButton {
+    text-align: end;
+    margin-right: 50px;
 }

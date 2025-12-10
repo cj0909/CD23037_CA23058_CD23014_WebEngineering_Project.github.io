@@ -112,3 +112,10 @@ main {
     color: white;
     width: 45px;
 }
+#topRightName {
+    text-decoration: none;
+    color: black;
+}
+#topRightName:hover {
+    text-decoration: underline;
+}
