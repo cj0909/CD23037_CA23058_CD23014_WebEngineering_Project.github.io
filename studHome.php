@@ -5,12 +5,12 @@ include 'studLayout.php';
 <!-- include your additional css file here, delete if you no need -->
 <style>
     <?php include 'snippetFromBootstrapModal.css';
-    include 'studHome.css'; 
+    include 'stud.css'; 
     
     ?>
 </style>
         <main>
-            <p id="Home">Home</p>
+            <p class="mainTitle">Home</p>
             <p>Announcement Board <img src="imageLib/board.png" width="20px"></p>
             <hr>
             <p class="bold">Today, <?php echo date("d F Y")?></p>
