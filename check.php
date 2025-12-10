@@ -40,9 +40,25 @@ if (isset($_POST['submitButton'])){ //check whether is clicked
             header("Location: studHome.php");
             exit();
         }else if ($role == "administrator") {
+            $sql = "SELECT * FROM administrator WHERE userID = ?";
+            $stmt = $conn->prepare($sql);
+            $stmt->bind_param("s", $id);
+            $stmt->execute();
+            $result = $stmt->get_result();
+            $row = $result->fetch_assoc();
+
+            $_SESSION["position"] = $row["position"];
             header("Location: adminDashboard.php");
             exit();
         }else if ($role == "smu") {
+            $sql = "SELECT * FROM smu_staff WHERE userID = ?";
+            $stmt = $conn->prepare($sql);
+            $stmt->bind_param("s", $id);
+            $stmt->execute();
+            $result = $stmt->get_result();
+            $row = $result->fetch_assoc();
+
+            $_SESSION["department"] = $row["department"];
             header("Location: smuDashboard.php");
             exit();
         }
