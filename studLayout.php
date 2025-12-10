@@ -39,8 +39,8 @@ if ($_SESSION["Login"] != "YES") {
     </header>
     <div class="flexCont">
         <div class="sideMenu">
-            <a href="studHome.php" class="menu">Home</a>
-            <a class="menu">Profile</a>
+            <a href="studHome.php" class="menu" id="Home">Home</a>
+            <a href="studProfile.php" class="menu" id="Profile">Profile</a>
             <a class="menu expand">Vehicle  <img src="imageLib/down.png" width="10px"></a>
             <div class="submenuGrp">
                 <a class="submenu">Register vehicle</a>

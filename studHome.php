@@ -6,8 +6,11 @@ include 'studLayout.php';
 <style>
     <?php include 'snippetFromBootstrapModal.css';
     include 'stud.css'; 
-    
     ?>
+    #Home {
+        color: white;
+        background-color: #1e88e5;
+    }
 </style>
         <main>
             <p class="mainTitle">Home</p>
