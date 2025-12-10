@@ -6,6 +6,6 @@
     <title>Document</title>
 </head>
 <body>
-    
+    <?php include("adminLayout.php"); ?>
 </body>
 </html>
