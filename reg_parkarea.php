@@ -6,6 +6,6 @@
     <title>Document</title>
 </head>
 <body>
-    <?php include("adminLayout.php"); ?>
+    <?php include dirname(__DIR__). "..\adminLayout.php" ; ?>
 </body>
 </html>
