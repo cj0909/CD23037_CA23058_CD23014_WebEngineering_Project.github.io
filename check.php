@@ -25,6 +25,7 @@ if (isset($_POST['submitButton'])){ //check whether is clicked
         $_SESSION["userAddress"] = $row["userAddress"];
         $_SESSION["gender"] = $row["gender"];
         $_SESSION["userPhone"] = $row["userPhone"];
+        $_SESSION["role"] = $role;
         
         if ($role == "student") {
             $sql = "SELECT * FROM student WHERE userID = ?";

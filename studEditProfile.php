@@ -13,8 +13,9 @@ include 'studLayout.php';
     }
 </style>
         <main>
-            <p class="mainTitle">Edit Profile</p>
-            
+            <?php
+            include 'editForm.php';
+            ?>
         </main>
     </div>
 </body>

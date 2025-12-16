@@ -14,7 +14,7 @@ include 'studLayout.php';
 </style>
         <main>
             <p class="mainTitle">Profile</p>
-            <table class="profileTable bigScreenTable">
+            <table class="profileTable">
                 <tr>
                     <th>Name</th>
                     <td><?php echo $_SESSION["userName"]; ?></td>
