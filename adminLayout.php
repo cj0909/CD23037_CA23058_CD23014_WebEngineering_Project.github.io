@@ -37,8 +37,8 @@
     </header>
     <div class="flexCont">
         <div class="sideMenu">
-            <a href="adminDashboard.php" class="menu">Dashboard</a>
-            <a class="menu">Profile</a>
+            <a id="Dashboard" href="adminDashboard.php" class="menu">Dashboard</a>
+            <a id="Profile" href="adminProfile.php" class="menu">Profile</a>
             <a class="menu expand">User  <img src="imageLib/down.png" width="10px"></a>
             <div class="submenuGrp">
                 <a class="submenu">Manage user profile</a>
