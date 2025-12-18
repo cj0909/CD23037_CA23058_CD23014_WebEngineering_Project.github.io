@@ -20,6 +20,7 @@ if (isset($_POST['submitButton'])){ //check whether is clicked
         $row = $result->fetch_assoc(); //to store the entire row
 
         $_SESSION["userName"] = $row["userName"];
+        $_SESSION["userPassword"] = $password;
         $_SESSION["userID"] = strtoupper($id);
         $_SESSION["userEmail"] = $row["userEmail"];
         $_SESSION["userAddress"] = $row["userAddress"];

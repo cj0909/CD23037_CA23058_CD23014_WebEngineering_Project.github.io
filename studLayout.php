@@ -43,7 +43,7 @@ if ($_SESSION["Login"] != "YES") {
             <a href="studProfile.php" class="menu" id="Profile">Profile</a>
             <a class="menu expand">Vehicle  <img src="imageLib/down.png" width="10px"></a>
             <div class="submenuGrp">
-                <a class="submenu">Register vehicle</a>
+                <a href="studRegisterVehicle.php" id="regiVehi" class="submenu">Register vehicle</a>
                 <a class="submenu">View vehicles</a>
             </div>
             <a class="menu expand">Parking  <img src="imageLib/down.png" width="10px"></a>
