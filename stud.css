@@ -50,7 +50,7 @@ li {
     text-align: end;
     margin-right: 50px;
 }
-#updateConfirm{
+#greenNotif{
     display: none;
     position: fixed;
     border: 2px solid #33c98b;
@@ -67,7 +67,7 @@ li {
 #step2{
     display : none;
 }
-#wrongPassword{
+#redNotif{
     display: none;
     position: fixed;
     border: 2px solid #c93333;

@@ -1,5 +1,5 @@
 <p class="mainTitle">Edit Profile</p>
-<p id="updateConfirm">Profile updated successfully!</p>
+<p id="greenNotif">Profile updated successfully!</p>
 <form action="edit.php" method="post">
     <table class="profileTable">
         <tr>
@@ -31,9 +31,9 @@
 <?php
 if (isset($_SESSION["success"]) && $_SESSION["success"] === true) {
     echo '<script>
-        document.getElementById("updateConfirm").style.display = "block";
+        document.getElementById("greenNotif").style.display = "block";
         setTimeout(function() {
-            document.getElementById("updateConfirm").style.display = "none";
+            document.getElementById("greenNotif").style.display = "none";
         }, 3000);
     </script>';
     unset($_SESSION["success"]);

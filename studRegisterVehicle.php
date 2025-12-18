@@ -4,7 +4,7 @@ include 'studLayout.php';
 ?>
 <!-- include your additional css file here, delete if you no need -->
 <style>
-    <?php include 'snippetFromBootstrapModal.css';
+    <?php
     include 'stud.css'; 
     ?>
     #regiVehi {
@@ -14,7 +14,9 @@ include 'studLayout.php';
 </style>
         <main>
             <p class="mainTitle">Register Vehicle</p>
-            <form action="uploadRegistration.php" method="post">
+            <p id="greenNotif">Vehicle registration uploaded!</p>
+            <p id="redNotif">Vehicle registration failed! The file already exists / too big / not an image.</p>
+            <form action="uploadRegistration.php" method="post" enctype="multipart/form-data">
                 <table class="vehRegiTable">
                     <tr>
                         <th>
@@ -53,6 +55,26 @@ include 'studLayout.php';
                 </tr>
                 </table>
             </form>
+            <?php
+            if (isset($_SESSION["register"])){
+                if ($_SESSION["register"] === true) {
+                    echo '<script>
+                        document.getElementById("greenNotif").style.display = "block";
+                        setTimeout(function() {
+                            document.getElementById("greenNotif").style.display = "none";
+                        }, 3000);
+                    </script>';
+                }else{
+                     echo '<script>
+                        document.getElementById("redNotif").style.display = "block";
+                        setTimeout(function() {
+                            document.getElementById("redNotif").style.display = "none";
+                        }, 3000);
+                    </script>';
+                }
+                unset($_SESSION["register"]);
+            }
+            ?>
         </main>
     </div>
 </body>
