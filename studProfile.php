@@ -50,7 +50,7 @@ include 'studLayout.php';
             </table>
             <div class="profileButton">
                 <button type="button" class="btn-secondary" onclick="window.location.href='studEditProfile.php'">Edit Profile</button>
-                <button type="button" class="btn-secondary" onclick="window.location.href='studChangePassword.php'">Change Password</button>
+                <button type="button" class="btn-secondary-inverse" onclick="window.location.href='studChangePassword.php'">Change Password</button>
             </div>
         </main>
     </div>

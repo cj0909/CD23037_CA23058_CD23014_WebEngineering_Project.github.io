@@ -44,7 +44,7 @@ if ($_SESSION["Login"] != "YES") {
             <a class="menu expand">Vehicle  <img src="imageLib/down.png" width="10px"></a>
             <div class="submenuGrp">
                 <a href="studRegisterVehicle.php" id="regiVehi" class="submenu">Register vehicle</a>
-                <a class="submenu">View vehicles</a>
+                <a href="studViewVeh.php" class="submenu" id="ViewVeh">View vehicles</a>
             </div>
             <a class="menu expand">Parking  <img src="imageLib/down.png" width="10px"></a>
             <div class="submenuGrp">

@@ -17,7 +17,7 @@ include 'studLayout.php';
             <p id="greenNotif">Vehicle registration uploaded!</p>
             <p id="redNotif">Vehicle registration failed! The file already exists / too big / not an image.</p>
             <form action="uploadRegistration.php" method="post" enctype="multipart/form-data">
-                <table class="vehRegiTable">
+                <table class="vehRegiTable" width="70%">
                     <tr>
                         <th>
                             <label for="plate">Plate number</label>
@@ -48,10 +48,12 @@ include 'studLayout.php';
                         <td><input type="file" name="vehGrant" id="grant" accept="image/*" required></td>
                     </tr>
                     <tr>
-                    <th colspan="2" style="text-align: end;">
-                        <input type="hidden" name="redirect" value="<?php echo $_SERVER['REQUEST_URI']; ?>">
-                        <input class="btn-secondary" type="submit" name="submitButton">
-                    </th>
+                        <th colspan="2" style="text-align: end;">
+                            <input type="hidden" name="redirect" value="<?php echo $_SERVER['REQUEST_URI']; ?>">
+                            <button class="btn-secondary" type="button" onclick="window.location.href='vehRegiHistory.php'">View registration history</button>
+                            <input class="btn-secondary" type="submit" name="submitButton">
+                            <button class="btn-secondary-inverse" type="reset">Reset</button>
+                        </th>
                 </tr>
                 </table>
             </form>

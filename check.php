@@ -4,7 +4,7 @@ include 'FKParkConnection.php';
 
 if (isset($_POST['submitButton'])){ //check whether is clicked
     $role = $_POST ['userRole'];
-    $id = strtolower($_POST ['userID']);
+    $id = strtoupper($_POST ['userID']);
     $password = $_POST ['userPassword'];
 
     $sql = "SELECT * FROM user WHERE userID = ? AND userPassword = ? AND userRole = ?";

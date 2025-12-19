@@ -21,11 +21,15 @@ hr {
 li {
     margin: 15px;
 }
-.modal-body table th, .modal-body table td, .profileTable th, .profileTable td, .vehRegiTable th, .vehRegiTable td {
+.modal-body table th, .modal-body table td, .profileTable th, .profileTable td, .vehRegiTable th, .vehRegiTable td, .vehRegHisTable th, .vehRegHisTable td {
     padding: 10px;
     text-align: left;
     /* border: 1px solid black; */
     vertical-align: top;
+}
+.vehRegHisTable th{
+    background-color: #b5e6ff;
+    padding-right: 30px;
 }
 .profileTable td {
     padding-right: 400px;
@@ -39,6 +43,21 @@ li {
     cursor: pointer;
     margin-left: 20px;
     margin-top: 10px;
+}
+.btn-secondary-inverse{
+    color: #1e88e5;
+    background-color: white;
+    border: 1px solid #1a83b7;
+    border-radius: 20px;
+    padding: 10px 20px;
+    cursor: pointer;
+    margin-left: 20px;
+    margin-top: 10px;
+}
+.btn-secondary-inverse:hover{
+    background-color: #1e88e5;
+    color: white;
+    border: 1px solid #1e88e5;
 }
 .btn-secondary:hover {
     background-color: white;
