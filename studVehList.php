@@ -46,7 +46,6 @@ include 'studLayout.php';
 
                 echo "<td>". $row2["status"] ."</td></tr>";
             }
-            echo "<tr><td colspan='5' style='text-align: end;'><button class='btn-secondary' onclick='window.location.href=\"studRegisterVehicle.php\"'>Back</button></td></tr>";
             echo "</table>";
             ?>
         </main>
