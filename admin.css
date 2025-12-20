@@ -8,8 +8,8 @@
     /* border: 1px solid black; */
     vertical-align: top;
 }
-.bigScreenTable td {
-    padding-right: 400px;
+.profileTable td {
+    padding-right: 100px;
 }
 .btn-secondary {
     color: white;
