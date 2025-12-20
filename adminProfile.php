@@ -12,7 +12,7 @@ include 'adminLayout.php';
 </style>
         <main>
             <p class="mainTitle">Profile</p>
-            <table class="profileTable bigScreenTable">
+            <table class="profileTable">
                 <tr>
                     <th>Name</th>
                     <td><?php echo $_SESSION["userName"]; ?></td>
@@ -40,7 +40,7 @@ include 'adminLayout.php';
             </table>
             <div class="profileButton">
                 <button type="button" class="btn-secondary" onclick="window.location.href='adminEditProfile.php'">Edit Profile</button>
-                <button type="button" class="btn-secondary" onclick="window.location.href='adminChangePassword.php'">Change Password</button>
+                <button type="button" class="btn-secondary-inverse" onclick="window.location.href='adminChangePassword.php'">Change Password</button>
             </div>
         </main>
     </div>

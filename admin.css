@@ -8,8 +8,8 @@
     /* border: 1px solid black; */
     vertical-align: top;
 }
-.bigScreenTable td {
-    padding-right: 400px;
+.profileTable td {
+    padding-right: 100px;
 }
 .btn-secondary {
     color: white;
@@ -26,7 +26,59 @@
     color: #1e88e5;
     border: 1px solid #1a83b7;
 }
+.btn-secondary-inverse{
+    color: #1e88e5;
+    background-color: white;
+    border: 1px solid #1a83b7;
+    border-radius: 20px;
+    padding: 10px 20px;
+    cursor: pointer;
+    margin-left: 20px;
+    margin-top: 10px;
+}
+.btn-secondary-inverse:hover{
+    background-color: #1e88e5;
+    color: white;
+    border: 1px solid #1e88e5;
+}
 .profileButton {
     text-align: end;
     margin-right: 50px;
+}
+.allUserTable th, .allUserTable td {
+    padding: 10px;
+    text-align: left;
+    vertical-align: top;
+}
+.allUserTable th{
+    background-color: #b5e6ff;
+    padding-right: 30px;
+}
+#greenNotif{
+    display: none;
+    position: fixed;
+    border: 2px solid #33c98b;
+    background-color: #00ab64;
+    padding: 5px 20px;
+    color: #e5ffef;
+    width: fit-content;
+    border-radius: 20px;
+    transform: translate(0,-55px);
+}
+#step1{
+    display : block;
+}
+#step2{
+    display : none;
+}
+#redNotif{
+    display: none;
+    position: fixed;
+    border: 2px solid #c93333;
+    background-color: #ab0000;
+    padding: 5px 20px;
+    color: #e5ffef;
+    width: fit-content;
+    border-radius: 20px;
+    transform: translate(0,-55px);
 }

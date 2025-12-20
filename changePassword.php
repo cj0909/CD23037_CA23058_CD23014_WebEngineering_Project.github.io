@@ -1,5 +1,5 @@
 <p class="mainTitle">Change Password</p>
-<p id="wrongPassword">You entered the wrong password!</p>
+<p id="redNotif">You entered the wrong password!</p>
 <div id="step1">
     <h2>Step 1: Verify Current Password</h2>
     <form action="studChangePassword.php" method="post">
@@ -54,9 +54,9 @@ if (isset($_POST['currentPassword']))
         ';
     }else{
         echo '<script>
-            document.getElementById("wrongPassword").style.display = "block";
+            document.getElementById("redNotif").style.display = "block";
             setTimeout(function() {
-                document.getElementById("wrongPassword").style.display = "none";
+                document.getElementById("redNotif").style.display = "none";
             }, 3000);
         </script>';
     }
