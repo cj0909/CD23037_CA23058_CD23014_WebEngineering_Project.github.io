@@ -61,14 +61,6 @@ if ($uploadOk == 0) {
             $newID = "VA001";
         }
 
-        $submissionDate = date ("Y-m-d");
-        $status = "Pending";
-
-        $insert_appr_sql = "INSERT INTO vehicle_approval (vehApprovalID, submissionDate, status) VALUES (?,?,?)";
-        $stmt = $conn->prepare($insert_appr_sql);
-        $stmt->bind_param("sss", $newID, $submissionDate, $status);
-        $stmt->execute();
-
         $sql_latest = "SELECT vehID from vehicle ORDER BY vehID DESC LIMIT 1";
         $result = $conn->query($sql_latest);
 
@@ -82,16 +74,26 @@ if ($uploadOk == 0) {
             $newVehID = "VH001";
         }
 
+        $submissionDate = date ("Y-m-d");
+        $status = "Pending";
+        
         $fileName = basename($_FILES["vehGrant"]["name"]);
         $plate = strtoupper($_POST['vehPlate']);
         $type = $_POST['vehType'];
         $model = $_POST['vehModel'];
         $userID = $_SESSION['userID'];
 
-        $insert_veh_sql = "INSERT INTO vehicle (vehID, vehPlate, vehType, vehModel, vehGrant, userID, vehApprovalID) VALUES (?,?,?,?,?,?,?)";
+        $insert_veh_sql = "INSERT INTO vehicle (vehID, vehPlate, vehType, vehModel, vehGrant, userID) VALUES (?,?,?,?,?,?)";
         $stmt = $conn->prepare($insert_veh_sql);
-        $stmt->bind_param("sssssss", $newVehID, $plate, $type, $model, $fileName, $userID, $newID);
+        $stmt->bind_param("ssssss", $newVehID, $plate, $type, $model, $fileName, $userID);
         $stmt->execute();
+        
+        $insert_appr_sql = "INSERT INTO vehicle_approval (vehApprovalID, submissionDate, status, vehID) VALUES (?,?,?,?)";
+        $stmt = $conn->prepare($insert_appr_sql);
+        $stmt->bind_param("ssss", $newID, $submissionDate, $status, $newVehID);
+        $stmt->execute();
+
+        
 
         $_SESSION["register"] = true;
         $redirect = $_POST['redirect'] ?? 'login.php';

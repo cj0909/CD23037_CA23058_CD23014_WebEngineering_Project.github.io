@@ -33,9 +33,9 @@ include 'studLayout.php';
                 </tr>
             ";
             while ($row = $result->fetch_assoc()) {
-                $sql = "SELECT * FROM vehicle_approval WHERE vehApprovalID = ?";
+                $sql = "SELECT * FROM vehicle_approval WHERE vehID = ?";
                 $stmt = $conn->prepare($sql);
-                $stmt->bind_param("s", $row['vehApprovalID']);
+                $stmt->bind_param("s", $row['vehID']);
                 $stmt->execute();
                 $result2 = $stmt->get_result();
                 while ($row2 = $result2->fetch_assoc()) {

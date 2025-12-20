@@ -45,7 +45,7 @@ include 'studLayout.php';
                         <th>
                             <label for="grant">Vehicle grant</label>
                         </th>
-                        <td><input type="file" name="vehGrant" id="grant" accept="image/*" required></td>
+                        <td><input type="file" name="vehGrant" id="grant" accept="image/*" required><p style="font-size:10px;">*Rename your file to the following format: CA12345_ABC1234</p></td>
                     </tr>
                     <tr>
                         <th colspan="2" style="text-align: end;">

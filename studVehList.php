@@ -14,6 +14,8 @@ include 'studLayout.php';
 </style>
         <main>
             <p class="mainTitle">Vehicle List</p>
+            <p>Only approved vehicles will be displayed in this page</p>
+            <br>
             <?php
             include 'FKParkConnection.php';
             $sql = "SELECT * FROM vehicle WHERE userID = ?";
@@ -32,19 +34,21 @@ include 'studLayout.php';
                 </tr>
             ";
             while ($row = $result->fetch_assoc()) {
-                echo "<tr><td>" . $row['vehPlate'] . "</td>";
-                echo "<td>". $row["vehType"] ."</td>";
-                echo "<td>". $row["vehModel"] ."</td>";
-                echo "<td>". $row["vehGrant"] ."</td>";
-
-                $sql = "SELECT status FROM vehicle_approval WHERE vehApprovalID = ?";
+                $sql = "SELECT status FROM vehicle_approval WHERE vehID = ?";
                 $stmt = $conn->prepare($sql);
-                $stmt->bind_param("s", $row['vehApprovalID']);
+                $stmt->bind_param("s", $row['vehID']);
                 $stmt->execute();
                 $result2 = $stmt->get_result();
                 $row2 = $result2->fetch_assoc();
 
-                echo "<td>". $row2["status"] ."</td></tr>";
+                if($row2["status"]!="Approved"){
+                    continue;
+                }
+
+                echo "<tr><td>" . $row['vehPlate'] . "</td>";
+                echo "<td>". $row["vehType"] ."</td>";
+                echo "<td>". $row["vehModel"] ."</td>";
+                echo "<td>". $row["vehGrant"] ."</td>";
             }
             echo "</table>";
             ?>
