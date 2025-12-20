@@ -48,7 +48,7 @@ if ($_SESSION["Login"] != "YES") {
             </div>
             <a class="menu expand">Parking  <img src="imageLib/down.png" width="10px"></a>
             <div class="submenuGrp">
-                <a class="submenu">Booking</a>
+                <a href="bookingFilter.php" id="filter" class="submenu">Booking</a>
             </div>
             <a class="menu expand">Traffic violation  <img src="imageLib/down.png" width="10px"></a>
             <div class="submenuGrp">

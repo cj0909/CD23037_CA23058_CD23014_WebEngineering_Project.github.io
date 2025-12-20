@@ -21,7 +21,7 @@ hr {
 li {
     margin: 15px;
 }
-.modal-body table th, .modal-body table td, .profileTable th, .profileTable td, .vehRegiTable th, .vehRegiTable td {
+.modal-body table th, .modal-body table td, .profileTable th, .profileTable td, .vehRegiTable th, .vehRegiTable td, .filterTable th, .filterTable td {
     padding: 10px;
     text-align: left;
     /* border: 1px solid black; */
@@ -77,4 +77,54 @@ li {
     width: fit-content;
     border-radius: 20px;
     transform: translate(0,-55px);
+}
+.tabButton {
+    padding: 10px 35px;
+    border: 1px solid #ddd;
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    display: inline-block;
+    background: white;
+}
+.tabButton:hover {
+    background-color: black;
+    color: white;
+    border: 1px solid black;
+}
+.btn-active {
+    background-color: #7a7a7a !important;
+    color: white !important;
+}
+.inputStyle {
+    width: 285px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+.inputShortStyle { 
+    width: 60px; padding: 8px; 
+    border: 1px solid #ccc; 
+    border-radius: 5px; 
+}
+.inputMediumStyle { 
+    width: 120px; 
+    padding: 8px; 
+    border: 1px solid #ccc; 
+    border-radius: 5px; 
+}
+.buttonReset {
+    color: white;
+    background-color: #1e88e5;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 20px;
+    cursor: pointer;
+    margin-left: 20px;
+    margin-top: 10px;
+}
+.buttonReset:hover {
+    background-color: white;
+    color: #1e88e5;
+    border: 1px solid #1a83b7;
 }
