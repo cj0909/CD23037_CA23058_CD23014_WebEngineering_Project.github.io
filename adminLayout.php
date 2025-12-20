@@ -13,6 +13,7 @@ if ($_SESSION["Login"] != "YES") {
     <link rel="stylesheet" href="Layout.css">
 </head>
 <body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
     <header>
         <div id="topLeft">
             <img src="imageLib/umplogo.png" alt="UMPSA logo" id="logo">
