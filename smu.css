@@ -1,0 +1,118 @@
+.mainTitle {
+    font-size: 50px;
+    margin-bottom: 50px;
+}
+.profileTable th, .profileTable td {
+    padding: 10px;
+    text-align: left;
+    /* border: 1px solid black; */
+    vertical-align: top;
+}
+.profileTable td {
+    padding-right: 100px;
+}
+.btn-secondary {
+    color: white;
+    background-color: #1e88e5;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 20px;
+    cursor: pointer;
+    margin-left: 20px;
+    margin-top: 10px;
+}
+.btn-secondary:hover {
+    background-color: white;
+    color: #1e88e5;
+    border: 1px solid #1a83b7;
+}
+.btn-secondary-inverse{
+    color: #1e88e5;
+    background-color: white;
+    border: 1px solid #1a83b7;
+    border-radius: 20px;
+    padding: 10px 20px;
+    cursor: pointer;
+    margin-left: 20px;
+    margin-top: 10px;
+}
+.btn-secondary-inverse:hover{
+    background-color: #1e88e5;
+    color: white;
+    border: 1px solid #1e88e5;
+}
+.profileButton {
+    text-align: end;
+    margin-right: 50px;
+}
+#greenNotif{
+    display: none;
+    position: fixed;
+    border: 2px solid #33c98b;
+    background-color: #00ab64;
+    padding: 5px 20px;
+    color: #e5ffef;
+    width: fit-content;
+    border-radius: 20px;
+    transform: translate(0,-55px);
+}
+#step1{
+    display : block;
+}
+#step2{
+    display : none;
+}
+#redNotif{
+    display: none;
+    position: fixed;
+    border: 2px solid #c93333;
+    background-color: #ab0000;
+    padding: 5px 20px;
+    color: #e5ffef;
+    width: fit-content;
+    border-radius: 20px;
+    transform: translate(0,-55px);
+}
+.allVehRegTable th, .allVehRegTable td {
+    padding: 10px;
+    text-align: left;
+    vertical-align: top;
+}
+.allVehRegTable th{
+    background-color: #b5e6ff;
+    padding-right: 30px;
+}
+.allVehRegTable button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 13px;
+}
+.btn-blue {
+    background-color: #1e88e5;
+    color: white;
+    border: 1px solid #262884;
+}
+.btn-blue:hover {
+    background-color: #1a83b7;
+}
+.btn-green {
+    background-color: #49ff07;
+    color: #000;
+}
+.btn-green:hover {
+    background-color: #1ae000;
+}
+.btn-red {
+    background-color: #dc3545;
+    color: white;
+}
+.btn-red:hover{
+    background-color: #c82333;
+}
+.allVehRegTable button:disabled {
+    background-color: #989898;
+    color: white;
+}

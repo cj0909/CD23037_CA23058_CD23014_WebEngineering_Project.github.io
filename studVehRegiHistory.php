@@ -27,9 +27,9 @@ include 'studLayout.php';
                     <th>Approval ID</th>
                     <th>Vehicle Plate Number</th>
                     <th>Submission Date</th>
-                    <th>Approved Date</th>
+                    <th>Approval Date</th>
                     <th>Status</th>
-                    <th>Approved by</th>
+                    <th>By</th>
                 </tr>
             ";
             while ($row = $result->fetch_assoc()) {

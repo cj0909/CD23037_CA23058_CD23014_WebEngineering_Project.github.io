@@ -50,7 +50,7 @@ include 'studLayout.php';
                     <tr>
                         <th colspan="2" style="text-align: end;">
                             <input type="hidden" name="redirect" value="<?php echo $_SERVER['REQUEST_URI']; ?>">
-                            <button class="btn-secondary" type="button" onclick="window.location.href='vehRegiHistory.php'">View registration history</button>
+                            <button class="btn-secondary" type="button" onclick="window.location.href='studVehRegiHistory.php'">View registration history</button>
                             <input class="btn-secondary" type="submit" name="submitButton">
                             <button class="btn-secondary-inverse" type="reset">Reset</button>
                         </th>

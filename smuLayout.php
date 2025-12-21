@@ -13,6 +13,7 @@ if ($_SESSION["Login"] != "YES") {
     <link rel="stylesheet" href="Layout.css">
 </head>
 <body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
     <header>
         <div id="topLeft">
             <img src="imageLib/umplogo.png" alt="UMPSA logo" id="logo">
@@ -26,7 +27,7 @@ if ($_SESSION["Login"] != "YES") {
                         echo strtoupper(substr($_SESSION["userName"], 0, 1));
                         ?>
                     </th>
-                    <td><?php echo $_SESSION["userName"];?></td>
+                    <td><a href="smuProfile.php" id="topRightName"><?php echo $_SESSION["userName"];?></a></td>
                     <th rowspan="2"><a href="logout.php"><img src="imageLib/log-out.png" width="20px"></a></th>
                 </tr>
                 <tr>
@@ -37,9 +38,9 @@ if ($_SESSION["Login"] != "YES") {
     </header>
     <div class="flexCont">
         <div class="sideMenu">
-            <a class="menu">Dashboard</a>
-            <a class="menu">Profile</a>
-            <a class="menu">Vehicle registration</a>
+            <a href="smuDashboard.php" id="dash" class="menu">Dashboard</a>
+            <a href="smuProfile.php" id="Profile" class="menu">Profile</a>
+            <a href="smuVehReg.php" id="smuVehReg" class="menu">Vehicle registration</a>
             <a class="menu expand">Traffic violation  <img src="imageLib/down.png" width="10px"></a>
             <div class="submenuGrp">
                 <a class="submenu">Make summon</a>

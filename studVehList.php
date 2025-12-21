@@ -30,7 +30,6 @@ include 'studLayout.php';
                     <th>Type</th>
                     <th>Model</th>
                     <th>Vehicle Grant</th>
-                    <th>Status</th>
                 </tr>
             ";
             while ($row = $result->fetch_assoc()) {

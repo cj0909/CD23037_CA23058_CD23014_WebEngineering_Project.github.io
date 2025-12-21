@@ -2,7 +2,7 @@
 <p id="redNotif">You entered the wrong password!</p>
 <div id="step1">
     <h2>Step 1: Verify Current Password</h2>
-    <form action="studChangePassword.php" method="post">
+    <form id="step1form" action="studChangePassword.php" method="post">
         <table class="profileTable">
             <tr>
                 <th>
@@ -20,7 +20,7 @@
 </div>
 <div id="step2">
     <h2>Step 2: Enter New Password</h2>
-    <form action="studChangePassword.php" method="post">
+    <form id="step2form" action="studChangePassword.php" method="post">
         <table class="profileTable">
             <tr>
                 <th>
@@ -83,3 +83,16 @@ if (isset($_POST['newPassword']) && isset($_POST['repeatPassword'])) {
     }
 }
 ?>
+<script>
+    const userRole = "<?php echo $_SESSION["role"]?>";
+    const form1=document.getElementById("step1form");
+    const form2=document.getElementById("step2form");
+
+    if(userRole=="administrator"){
+        form1.action = "adminChangePassword.php";
+        form2.action = "adminChangePassword.php";
+    }else if(userRole=="smu"){
+        form1.action = "smuChangePassword.php";
+        form2.action = "smuChangePassword.php";
+    }
+</script>
