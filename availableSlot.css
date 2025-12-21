@@ -1,0 +1,36 @@
+/* The big rounded box for the parking lot */
+.map-outer-border {
+    border: 1px solid #333;
+    border-radius: 50px;
+    padding: 40px;
+    display: inline-block;
+    background-color: #fff;
+}
+/* Grid: 12 columns across */
+.slot-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 5px;
+}
+/* Individual slot styling */
+.slot {
+    width: 45px;
+    height: 75px;
+    border: 1px solid #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.slot input { display: none; } /* Hide radio button circles */
+
+/* Colors based on your image legend */
+.slot.unavailable { background-color: #ff0000; color: white; cursor: not-allowed; }
+.slot.closed { background-color: #cccccc; cursor: not-allowed; }
+
+/* Green color when user clicks an available slot */
+.slot input:checked + span {
+    background-color: #00ff00;
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+}

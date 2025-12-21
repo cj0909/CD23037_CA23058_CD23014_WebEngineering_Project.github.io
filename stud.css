@@ -132,18 +132,3 @@ li {
     border: 1px solid #ccc; 
     border-radius: 5px; 
 }
-.buttonReset {
-    color: white;
-    background-color: #1e88e5;
-    border: none;
-    border-radius: 20px;
-    padding: 10px 20px;
-    cursor: pointer;
-    margin-left: 20px;
-    margin-top: 10px;
-}
-.buttonReset:hover {
-    background-color: white;
-    color: #1e88e5;
-    border: 1px solid #1a83b7;
-}

@@ -15,11 +15,16 @@ include 'studLayout.php';
 </style>
         <main>
             <p class="mainTitle">Booking Parking Space</p>
-            <div class="tabs" style="margin-bottom: 20px;">
-                <a href="bookingFilter.php" class="tabButton <?php echo ($current_page == 'bookingFilter.php') ? 'btn-active' : ''; ?>">Filter</a>
-                <a href="bookingList.php" class="tabButton <?php echo ($current_page == 'bookingList.php') ? 'btn-active' : ''; ?>">List</a>
+            <div style="margin-bottom: 20px;">
+                <a href="bookingFilter.php" class="tabButton">Filter</a>
+                <a href="bookingList.php" class="tabButton 
+                    <?php 
+                        if ($current_page == 'bookingList.php') {
+                            echo 'btn-active';
+                        }
+                    ?>">List
+                </a>
             </div>
-                
             </form>
         </main>
     </div>

@@ -15,7 +15,7 @@ include 'studLayout.php';
 </style>
         <main>
             <p class="mainTitle">Booking Parking Space</p>
-            <div class="tabs" style="margin-bottom: 20px;">
+            <div style="margin-bottom: 20px;">
                 <a href="bookingFilter.php" class="tabButton 
                     <?php 
                         if ($current_page == 'bookingFilter.php') {
@@ -23,14 +23,9 @@ include 'studLayout.php';
                         }
                     ?>">Filter
                 </a>
-                <a href="bookingList.php" class="tabButton 
-                    <?php 
-                        if ($current_page == 'bookingList.php') {
-                            echo 'btn-active';
-                        }
-                    ?>">List
-                </a>
+                <a href="bookingList.php" class="tabButton">List</a>
             </div>
+            <form action="bookRouting.php" method="post">
                 <table class="filterTable">
                     <tr>
                         <th>
@@ -87,7 +82,7 @@ include 'studLayout.php';
                         <th colspan="2" style="text-align: end;">
                             <input type="hidden" name="redirect" value="<?php echo $_SERVER['REQUEST_URI']; ?>">
                             <input class="btn-secondary" type="submit" name="submitButton">
-                            <input class="buttonReset" type="reset" name="resetButton">
+                            <input class="btn-secondary" type="reset" name="resetButton">
                         </th>
                     </tr>
                 </table>
