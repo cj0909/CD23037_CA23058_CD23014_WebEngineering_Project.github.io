@@ -6,6 +6,7 @@ if (isset($_POST['submitButton'])){ //check whether is clicked
     $role = $_POST ['userRole'];
     $id = strtoupper($_POST ['userID']);
     $password = $_POST ['userPassword'];
+    $password = MD5($password);
 
     $sql = "SELECT * FROM user WHERE userID = ? AND userPassword = ? AND userRole = ?";
     $stmt = $conn->prepare($sql);
