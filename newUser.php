@@ -6,6 +6,7 @@ if (isset($_POST['submitButton'])) {
     $userName = $_POST['userName'];
     $userID = $_POST['userID'];
     $userPassword = $userID;
+    $hashedPassword = MD5($userPassword);
     $gender = $_POST['gender'];
     $faculty = $_POST['faculty'];
     $program = $_POST['program'];
@@ -23,7 +24,7 @@ if (isset($_POST['submitButton'])) {
     }else{
         $sql = "INSERT INTO user (userID, userName, userPassword, gender, userRole) VALUES (?,?,?,?,?)";
         $stmt = $conn->prepare($sql);
-        $stmt->bind_param("sssss", $userID, $userName, $userPassword, $gender, $role);
+        $stmt->bind_param("sssss", $userID, $userName, $hashedPassword, $gender, $role);
         $stmt->execute();
 
         $sql = "INSERT INTO student (userID, faculty, program, createdBy) VALUES (?,?,?,?)";

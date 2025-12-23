@@ -43,6 +43,14 @@ include 'smuLayout.php';
                 $stmt->execute();
                 $result2 = $stmt->get_result();
                 $row2 = $result2->fetch_assoc();
+
+                $sql = 'SELECT * FROM vehicle WHERE vehID = (SELECT vehID FROM vehicle_approval WHERE vehApprovalID = ?)';
+                $stmt = $conn->prepare($sql);
+                $stmt->bind_param("s", $row['vehApprovalID']);
+                $stmt->execute();
+                $result3 = $stmt->get_result();
+                $row3 = $result3->fetch_assoc();
+
                 echo "<td>".$row2["userID"]."</td>";
                 echo "<td>".$row2["userName"]."</td>";
                 echo "<td>".$row["submissionDate"]."</td>";
@@ -83,6 +91,11 @@ include 'smuLayout.php';
                             <h4>User ID</h4>".$row2['userID']."
                             <h4>Username</h4>".$row2['userName']."
                             <h4>Submission Date</h4>".$row['submissionDate']."
+                            <h4>Plate Number</h4>".$row3["vehPlate"]."
+                            <h4>Vehicle Grant</h4>
+                            <a href='uploads/".$row3["vehGrant"]."' target='_blank'>
+                                <img src='uploads/".$row3["vehGrant"]."' alt='Vehicle Grant' style='max-width:100%; border:1px solid #2d2c2c'>
+                            </a>
                             <h4>Status</h4>".$row['status'];
                             if ($row['status'] == 'Approved') {
                                 echo "<h4>Approved Date</h4>".$row['approvedDate']."
