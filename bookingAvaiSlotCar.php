@@ -29,26 +29,31 @@ include 'studLayout.php';
         <a href="bookingList.php" class="tabButton">List</a>
     </div>
     <div style="display: flex; justify-content: space-around; align-items: center;">
-        <form action="saveBooking.php" method="post">
-            <div class="map-outer-border">
-                <div class="slot-grid">
+        <form action="bookSave.php" method="post">
+            <div class="slotOutsideBorder">
+                <div class="slotGrid">
                     <?php 
                     for($i=1; $i<=36; $i++) {
                         // Logic for special IDs and statuses like your image
-                        $slotID = ($i == 4) ? "3A" : sprintf("%02d", $i);
+                        $slotID = sprintf("S%02d", $i);
                         $status = "available";
                         if(in_array($i, [5, 13, 15, 21])) $status = "unavailable";
                         if(in_array($i, [25, 26, 27])) $status = "closed";
 
+                        $disabled = "";
+                        if ($status != 'available') {
+                            $disabled = "disabled";
+                        }
+
                         echo "<label class='slot $status'>";
-                        echo "<input type='radio' name='selectedSlot' value='$slotID' " . ($status != 'available' ? 'disabled' : '') . " required>";
+                        echo "<input type='radio' name='selectedSlot' value='$slotID' $disabled required>";
                         echo "<span>$slotID</span>";
                         echo "</label>";
                     }
                     ?>
                 </div>
             </div>
-            <div style="margin-top: 20px; text-align: right; width: 650px;">
+            <div style="text-align: end;">
                 <input type="hidden" name="redirect" value="<?php echo $_SERVER['REQUEST_URI']; ?>">
                 <input class="btn-secondary" type="submit" name="submitButton">
                 <input class="btn-secondary" type="reset" name="resetButton">

@@ -55,17 +55,31 @@ include 'studLayout.php';
                         </th>
                         <td><select name="duration" id="duration" class="inputStyle">
                             <option value="1">1 hour</option>
-                            <option value="2" selected>2 hours</option>
+                            <option value="2">2 hours</option>
                             <option value="3">3 hours</option>
                             <option value="4">4 hours</option>
                             <option value="5">5 hours</option>
                         </select></td>
                     </tr>
                     <tr>
-                        <th>
-                            <label for="plate">Plate number</label>
-                        </th>
-                        <td><input type="text" name="vehPlate" id="plate" placeholder="MJS8008" required class="inputStyle"></td>
+                        <th><label for="vehID">Select Vehicle</label></th>
+                        <td>
+                            <select name="vehID" id="vehID" required class="inputStyle">
+                                <option value="">-- Choose your vehicle --</option>
+                                <?php
+                                include 'FKParkConnection.php';
+                                $sql_v = "SELECT vehID, vehPlate FROM vehicle WHERE userID = ?";
+                                $stmt_v = $conn->prepare($sql_v);
+                                $stmt_v->bind_param("s", $_SESSION['userID']);
+                                $stmt_v->execute();
+                                $res_v = $stmt_v->get_result();
+
+                                while ($v = $res_v->fetch_assoc()) {
+                                    echo "<option value='".$v['vehID']."'>".$v['vehPlate']."</option>";
+                                }
+                                ?>
+                            </select>
+                        </td>
                     </tr>
                     <tr>
                         <th>
