@@ -47,7 +47,7 @@ include 'studLayout.php';
                         <th>
                             <label for="time">Time</label>
                         </th>
-                        <td><input type="text" name="time" id="time" placeholder="0800" required class="inputShortStyle"></td>
+                        <td><input type="text" name="time" id="time" placeholder="08:00" required class="inputShortStyle"></td>
                     </tr>
                     <tr>
                         <th>

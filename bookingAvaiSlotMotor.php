@@ -33,12 +33,11 @@ include 'studLayout.php';
             <div class="slotOutsideBorder">
                 <div class="slotGrid">
                     <?php 
-                    for($i=1; $i<=24; $i++) {
-                        // Logic for special IDs and statuses like your image
+                    for($i=37; $i<=60; $i++) {
                         $slotID = sprintf("S%02d", $i);
                         $status = "available";
-                        if(in_array($i, [5, 13, 14, 20])) $status = "unavailable";
-                        if(in_array($i, [10, 11, 12])) $status = "closed";
+                        if(in_array($i, [39, 40, 58, 59])) $status = "unavailable";
+                        if(in_array($i, [51, 49, 50])) $status = "closed";
 
                         $disabled = "";
                         if ($status != 'available') {
