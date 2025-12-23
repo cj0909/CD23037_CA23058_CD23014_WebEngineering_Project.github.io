@@ -140,3 +140,22 @@ li {
     border: none;
     cursor: pointer;
 }
+.btn-red {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 13px;
+    background-color: #dc3545;
+    color: white;
+    vertical-align: middle;
+}
+.btn-red:hover{
+    background-color: #c82333;
+}
+.btn-red:disabled{
+    background-color: #989898;
+    color: white;
+    cursor:not-allowed;
+}
