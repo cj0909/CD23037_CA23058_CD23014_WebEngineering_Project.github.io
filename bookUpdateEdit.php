@@ -9,9 +9,14 @@ if (isset($_POST['submitButton'])) {
     $sDuration = str_pad($duration, 2, "0", STR_PAD_LEFT) . ":00:00";
 
     $rawTime = $_POST['time'];
-    $hour = substr($rawTime, 0, 2);
-    $minute = substr($rawTime, 2, 2);
-    $sTime = $hour . ":" . $minute . ":00";
+    if(strpos($rawTime, ":") !== false){
+        $sTime = $rawTime . ":00";
+    } else {
+        $hour = substr($rawTime, 0, 2);
+        $minute = substr($rawTime, 2, 2);
+        $sTime = $hour . ":" . $minute . ":00";
+    }
+    
     $day = $_POST['day'];
     $month = $_POST['month'];
     $year = $_POST['year'];

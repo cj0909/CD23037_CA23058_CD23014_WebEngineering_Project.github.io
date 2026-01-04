@@ -34,7 +34,6 @@ include 'studLayout.php';
                 <div class="slotGrid">
                     <?php 
                     for($i=1; $i<=36; $i++) {
-                        // Logic for special IDs and statuses like your image
                         $slotID = sprintf("S%02d", $i);
                         $status = "available";
                         if(in_array($i, [5, 13, 15, 21])) $status = "unavailable";

@@ -68,14 +68,14 @@ include 'studLayout.php';
                                 <option value="">-- Choose your vehicle --</option>
                                 <?php
                                 include 'FKParkConnection.php';
-                                $sql_v = "SELECT vehID, vehPlate FROM vehicle WHERE userID = ?";
+                                $sql_v = "SELECT vehID, vehPlate, vehType FROM vehicle WHERE userID = ?";
                                 $stmt_v = $conn->prepare($sql_v);
                                 $stmt_v->bind_param("s", $_SESSION['userID']);
                                 $stmt_v->execute();
                                 $res_v = $stmt_v->get_result();
 
                                 while ($v = $res_v->fetch_assoc()) {
-                                    echo "<option value='".$v['vehID']."'>".$v['vehPlate']."</option>";
+                                    echo "<option value='".$v['vehID']."' type='".$v['vehType']."'>".$v['vehPlate']."</option>";
                                 }
                                 ?>
                             </select>
@@ -86,9 +86,26 @@ include 'studLayout.php';
                             <label>Type</label>
                         </th>
                         <td>
-                            <input type="radio" name="vehType" value="Car" id="car" required>
+                            <script>
+                                document.getElementById('vehID').addEventListener('change', function() {
+                                    let selectedOption = this.options[this.selectedIndex];
+                                    let vehType = selectedOption.getAttribute('type');
+                                    
+                                    if (vehType) {
+                                        if (vehType === 'Car') {
+                                            document.getElementById('car').checked = true;
+                                        } else if (vehType === 'Motorcycle') {
+                                            document.getElementById('motorcycle').checked = true;
+                                        }
+                                    } else {
+                                        document.getElementById('car').checked = false;
+                                        document.getElementById('motorcycle').checked = false;
+                                    }
+                                });
+                            </script>
+                            <input type="radio" name="vehType" value="Car" id="car" required onclick="return false;">
                             <label for="car">Car</label>
-                            <input type="radio" name="vehType" value="Motorcycle" id="motorcycle" required>
+                            <input type="radio" name="vehType" value="Motorcycle" id="motorcycle" required onclick="return false">
                             <label for="motorcycle">Motorcycle</label>
                         </td>
                     </tr>
