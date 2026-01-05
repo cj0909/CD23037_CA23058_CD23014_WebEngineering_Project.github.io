@@ -34,7 +34,12 @@ $result = mysqli_query($link, $sql);
             </div>
         </div>
     <?php } else { ?>
-        <p>No existing parking area found... Please register a new one in Register Parking Area page</p>
+        <div class="list-container">
+            <p>No existing parking area found... Please register a new one in Register Parking Area page</p>
+            <div class="button-container">
+                <button class="major-button" onclick="window.location.href='reg_parkarea.php'">Add</button>
+            </div>
+        </div>
     <?php } ?>
 </main>
 <? mysqli_close($link); ?>

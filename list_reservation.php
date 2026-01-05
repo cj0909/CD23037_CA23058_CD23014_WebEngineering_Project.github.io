@@ -24,7 +24,7 @@ $result = mysqli_query($link, $sql);
                     <td><b>Event ID</b></td>
                 </tr>
                 <?php while ($row = mysqli_fetch_assoc($result)) { ?>
-                    <tr class="member-list" onclick="window.location.href='modify_reservation.php?reservationID=<?= $row['reservationID'] ?>'">
+                    <tr class="member-list" onclick="window.location.href='modify_reservation.php?id=<?= $row['reservationID'] ?>'">
                         <td><?php echo $row['areaID'] ?></td>
                         <td><?php echo $row['startDate'] ?></td>
                         <td><?php echo $row['endDate'] ?></td>
@@ -38,9 +38,11 @@ $result = mysqli_query($link, $sql);
             </div>
         </div>
     <?php } else { ?>
-        <p>No existing reservation found... Please add a new reservation here</p>
-        <div class="button-container">
-            <button class="major-button" onclick="window.location.href='reg_reservation.php'">Add</button>
+        <div class="list-container">
+            <p>No existing reservation found... Please add a new reservation here</p>
+            <div class="button-container">
+                <button class="major-button" onclick="window.location.href='reg_reservation.php'">Add</button>
+            </div>
         </div>
     <?php } ?>
 </main>

@@ -6,14 +6,15 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     if ($source === 'register_parkarea') {
         //to prevent SQL injection
-        $id           = mysqli_real_escape_string($link, $_POST['areaID']);
-        $num          = mysqli_real_escape_string($link, $_POST['areaNum']);
-        $availability = mysqli_real_escape_string($link, $_POST['availability']);
+        $id           = $_POST['areaID'];
+        $num          = $_POST['areaNum'];
+        $availability = $_POST['availability'];
 
-        $sql = "INSERT INTO parking_areas (areaID, `availability`, spaceNum)
-        VALUES ('$id', '$availability', '$num')";
+        $stmt = $link -> prepare("INSERT INTO parking_areas (areaID, `availability`, spaceNum) VALUES (?, ?, ?)");
 
-        if (mysqli_query($link, $sql)) {
+        $stmt -> bind_param("sii", $id, $availability, $num);
+
+        if ($stmt -> execute()) {
             echo "<h3>Data insert successfully</h3>";
             echo "<p>going to list page...</p>";
             echo "<script>setTimeout(function() {
@@ -22,6 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         } else {
             echo "<h3>Error inserting data</h3>";
             echo "<p>please try again later...</p>";
+            echo "Error: " . $stmt->error;
             echo "<script>setTimeout(function() {
                 window.history.back();
             }, 3000);</script>";
@@ -34,7 +36,24 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $areaStatus = $_POST['areaStatus'];
         $eventID = !empty($_POST['eventID']) ? $_POST['eventID'] : null;
 
-        
+        $stmt = $link -> prepare("INSERT INTO parking_area_status (areaID, userID, startDate, endDate, areaStatus, eventID) VALUES (?, ?, ?, ?, ?, ?)");
+
+        $stmt -> bind_param("ssssss", $areaID, $userID, $startDate, $endDate, $areaStatus, $eventID);
+
+        if ($stmt -> execute()) {
+            echo "<h3>Data insert successfully</h3>";
+            echo "<p>going to list page...</p>";
+            echo "<script>setTimeout(function() {
+                window.location.href = 'list_reservation.php';
+            }, 3000);</script>";
+        } else {
+            echo "<h3>Error inserting data</h3>";
+            echo "<p>please try again later...</p>";
+            echo "Error: " . $stmt->error;
+            echo "<script>setTimeout(function() {
+                window.history.back();
+            }, 3000);</script>";
+        }
     }
 }else {
     header("Location: adminDashboard.php");
