@@ -13,6 +13,24 @@ include 'setup.php';
         <input type="hidden" name="source_page" value="register_reservation">
         <input type="hidden" name="userID" value="AD01">
         <input type="hidden" name="areaStatus" value="Upcoming">
+
+        <?php 
+        $sql = "SELECT * FROM parking_area_status ORDER BY areaID DESC LIMIT 1";
+        $rs = mysqli_query($link, $sql);
+        $row = mysqli_fetch_assoc($rs);
+
+        if ($row === NULL){
+            $id = "R1";
+        }else {
+            $lastID = $row['reservationID'];
+            $lastNumber = (int)substr($lastID, 1);
+            $newNumber = $lastNumber+1;
+            $id = "R" . $newNumber;
+        }
+        ?>
+
+        <input type="hidden" name="reservationID" value="<?= $id ?>">
+        
         <table>
             <tr>
                 <td><b><label for="a" class="label">Area ID</label></b></td>

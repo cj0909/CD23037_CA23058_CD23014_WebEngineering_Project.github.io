@@ -33,6 +33,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $endDate = $_POST['endDate'];
         $areaStatus = $_POST['areaStatus'];
         $eventID = !empty($_POST['eventID']) ? $_POST['eventID'] : null;
+
+        
     }
 }else {
     header("Location: adminDashboard.php");

@@ -24,7 +24,7 @@ $result = mysqli_query($link, $sql);
                     <td><b>Event ID</b></td>
                 </tr>
                 <?php while ($row = mysqli_fetch_assoc($result)) { ?>
-                    <tr class="member-list" onclick="window.location.href='modify_reservation.php?areaID=<?= $row['areaID'] ?>&userID=<?= $row['userID'] ?>'">
+                    <tr class="member-list" onclick="window.location.href='modify_reservation.php?reservationID=<?= $row['reservationID'] ?>'">
                         <td><?php echo $row['areaID'] ?></td>
                         <td><?php echo $row['startDate'] ?></td>
                         <td><?php echo $row['endDate'] ?></td>
