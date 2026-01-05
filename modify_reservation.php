@@ -10,13 +10,13 @@ if (empty($_GET['id'])) {
 
 $id_to_edit = $_GET['id'];
 
-$stmt = $link -> prepare("SELECT * FROM parking_area_status WHERE reservationID = ?");
-$stmt -> bind_param("s", $id_to_edit);
-$stmt -> execute();
-$result = $stmt -> get_result();
+$stmt = $link->prepare("SELECT * FROM parking_area_status WHERE reservationID = ?");
+$stmt->bind_param("s", $id_to_edit);
+$stmt->execute();
+$result = $stmt->get_result();
 $data = $result->fetch_assoc();
 
-if (!$data){
+if (!$data) {
     header("Location: list_reservation.php");
     exit();
 }
@@ -58,14 +58,18 @@ if (!$data){
         </div>
     </form>
 </main>
-<? mysqli_close($link); ?>
+<form action="delete_process.php" method="post" id="delete-form">
+    <input type="hidden" name="reservationID" value="<?= $data['reservationID'] ?>">
+    <input type="hidden" name="source_page" value="modify_reservation">
+</form>
 <div id="delete-popup" class="popup">
     <div class="popup-content">
         <p>Do you want to delete this data?</p>
-        <button class="danger-button" onclick="window.location.href='delete_process.php?id=<?= $data['reservationID'] ?>'">Yes</button>
+        <button class="danger-button" onclick="document.getElementById('delete-form').submit();">Yes</button>
         <button class="major-button" onclick="closePopup()">No</button>
     </div>
 </div>
 </body>
+<? mysqli_close($link); ?>
 
 </html>

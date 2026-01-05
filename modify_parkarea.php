@@ -3,7 +3,7 @@ $title = "Modify Parking Area";
 include 'adminLayout.php';
 include 'setup.php';
 
-$id_to_edit = mysqli_real_escape_string($link,$_GET['id'] ?? '');
+$id_to_edit = mysqli_real_escape_string($link, $_GET['id'] ?? '');
 
 $sql = "SELECT * FROM parking_areas WHERE areaID='$id_to_edit'";
 $rs = mysqli_query($link, $sql);
@@ -45,14 +45,18 @@ if (!$data) {
         </div>
     </form>
 </main>
-<? mysqli_close($link); ?>
+<form action="delete_process.php" method="post" id="delete-form">
+    <input type="hidden" name="areaID" value="<?= $data['areaID'] ?>">
+    <input type="hidden" name="source_page" value="modify_parkarea">
+</form>
 <div id="delete-popup" class="popup">
     <div class="popup-content">
         <p>Do you want to delete this data?</p>
-        <button class="danger-button" onclick="window.location.href='delete_process.php?id=<?= $data['areaID'] ?>'">Yes</button>
+        <button class="danger-button" onclick="document.getElementById('delete-form').submit();">Yes</button>
         <button class="major-button" onclick="closePopup()">No</button>
     </div>
 </div>
 </body>
+<? mysqli_close($link); ?>
 
 </html>

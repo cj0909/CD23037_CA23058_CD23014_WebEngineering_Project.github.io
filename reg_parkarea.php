@@ -45,7 +45,7 @@ include 'setup.php';
         </div>
     </form>
 </main>
-<? mysqli_close($link); ?>
 </body>
+<? mysqli_close($link); ?>
 
 </html>

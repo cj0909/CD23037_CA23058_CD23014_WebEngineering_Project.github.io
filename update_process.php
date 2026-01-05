@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         }, 3000);</script>";
         }
         $stmt -> close();
-        
+
     } else if($source === "modify_reservation") {
         $id = $_POST['reservationID'];
         $areaID = $_POST['areaID'];
@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $endDate = $_POST['endDate'];
         $eventID = !empty($_POST['eventID']) ? $_POST['eventID'] : null;
 
-        $stmt = $link -> prepare("UPDATE parking_area_status SET areaID = ?, startDate = ?, endData = ?, eventID = ? WHERE reservationID = ?");
+        $stmt = $link -> prepare("UPDATE parking_area_status SET areaID = ?, startDate = ?, endDate = ?, eventID = ? WHERE reservationID = ?");
 
         $stmt -> bind_param("sssss", $areaID, $startDate, $endDate, $eventID, $id);
         if ($stmt -> execute()){

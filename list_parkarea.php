@@ -42,7 +42,7 @@ $result = mysqli_query($link, $sql);
         </div>
     <?php } ?>
 </main>
-<? mysqli_close($link); ?>
 </body>
+<? mysqli_close($link); ?>
 
 </html>
