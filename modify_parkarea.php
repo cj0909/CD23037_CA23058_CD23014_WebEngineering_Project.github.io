@@ -24,18 +24,18 @@ if (!$data) {
     <p class="title">Modify Parking Area</p>
     <form action="update_process.php" method="post" class="form-container">
         <input type="hidden" name="source_page" value="modify_parkarea">
-        <table class="">
+        <table>
             <tr>
                 <td><b><label for="a" class="label">New Area ID</label></b></td>
-                <td><input class="input-container" type="text" name="areaID" id="a" value="<?= $data['areaID'] ?>" readonly></td>
+                <td><input class="input-container" type="text" name="areaID" id="a" value="<?= htmlspecialchars($data['areaID']) ?>" readonly></td>
             </tr>
             <tr>
                 <td><b><label for="b" class="label">Number of Parking Spaces</label></b></td>
-                <td><input class="input-container" type="text" name="areaNum" id="b" value="<?= $data['spaceNum'] ?>" required></td>
+                <td><input class="input-container" type="text" name="areaNum" id="b" value="<?= htmlspecialchars($data['spaceNum']) ?>" required></td>
             </tr>
             <tr>
                 <td><b><label for="c" class="label">Availability (1 for available, 0 for not available)</label></b></td>
-                <td><input class="input-container" type="text" name="availability" id="c" value="<?= $data['availability'] ?>" required></td>
+                <td><input class="input-container" type="text" name="availability" id="c" value="<?= htmlspecialchars($data['availability']) ?>" required></td>
             </tr>
         </table>
         <div class="button-container">

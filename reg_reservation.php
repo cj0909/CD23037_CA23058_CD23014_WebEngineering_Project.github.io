@@ -17,7 +17,7 @@ include 'setup.php';
         <table>
             <tr>
                 <td><b><label for="a" class="label">Area ID</label></b></td>
-                <td><input class="input-container" type="text" name="areaID" id="a" placeholder="A1"></td>
+                <td><input class="input-container" type="text" name="areaID" id="a" placeholder="A1" required></td>
             </tr>
             <tr>
                 <td><b><label for="b" class="label">Start Booking Period</label></b></td>

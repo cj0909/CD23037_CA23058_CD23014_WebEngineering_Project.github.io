@@ -28,6 +28,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 window.history.back();
             }, 3000);</script>";
         }
+        $stmt -> close();
+
     }else if ($source === 'register_reservation') {
         $areaID = $_POST['areaID'];
         $userID = $_POST['userID'];
@@ -54,6 +56,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 window.history.back();
             }, 3000);</script>";
         }
+        $stmt -> close();
+        
     }
 }else {
     header("Location: adminDashboard.php");

@@ -8,13 +8,15 @@ if (empty($_GET['id'])) {
     exit();
 }
 
+$id_to_edit = $_GET['id'];
+
 $stmt = $link -> prepare("SELECT * FROM parking_area_status WHERE reservationID = ?");
 $stmt -> bind_param("s", $id_to_edit);
 $stmt -> execute();
 $result = $stmt -> get_result();
 $data = $result->fetch_assoc();
 
-if ($data){
+if (!$data){
     header("Location: list_reservation.php");
     exit();
 }
@@ -30,22 +32,23 @@ if ($data){
     <p class="title">Modify Reservation</p>
     <form action="update_process.php" method="post" class="form-container">
         <input type="hidden" name="source_page" value="modify_reservation">
-        <table class="">
+        <input type="hidden" name="reservationID" value="<?= htmlspecialchars($data['reservationID']) ?>">
+        <table>
             <tr>
                 <td><b><label for="a" class="label">New Area ID</label></b></td>
-                <td><input class="input-container" type="text" name="areaID" id="a" value="<?= $data['areaID'] ?>" ></td>
+                <td><input class="input-container" type="text" name="areaID" id="a" value="<?= htmlspecialchars($data['areaID']) ?>" required></td>
             </tr>
             <tr>
                 <td><b><label for="b" class="label">New Start Booking Period</label></b></td>
-                <td><input class="input-container" type="text" name="areaNum" id="b" value="<?= $data['startDate'] ?>" required></td>
+                <td><input class="input-container" type="date" name="startDate" id="b" value="<?= htmlspecialchars($data['startDate']) ?>" required></td>
             </tr>
             <tr>
-                <td><b><label for="b" class="label">New Start Booking Period</label></b></td>
-                <td><input class="input-container" type="text" name="areaNum" id="b" value="<?= $data['startDate'] ?>" required></td>
+                <td><b><label for="c" class="label">New End Booking Period</label></b></td>
+                <td><input class="input-container" type="date" name="endDate" id="c" value="<?= htmlspecialchars($data['endDate']) ?>" required></td>
             </tr>
             <tr>
-                <td><b><label for="c" class="label">Availability (1 for available, 0 for not available)</label></b></td>
-                <td><input class="input-container" type="text" name="availability" id="c" value="<?= $data['availability'] ?>" required></td>
+                <td><b><label for="d" class="label">New EventID (Optional)</label></b></td>
+                <td><input class="input-container" type="text" name="eventID" id="d" value="<?= htmlspecialchars($data['eventID']) ?>"></td>
             </tr>
         </table>
         <div class="button-container">
@@ -59,7 +62,7 @@ if ($data){
 <div id="delete-popup" class="popup">
     <div class="popup-content">
         <p>Do you want to delete this data?</p>
-        <button class="danger-button" onclick="window.location.href='delete_process.php?id=<?= $data['areaID'] ?>'">Yes</button>
+        <button class="danger-button" onclick="window.location.href='delete_process.php?id=<?= $data['reservationID'] ?>'">Yes</button>
         <button class="major-button" onclick="closePopup()">No</button>
     </div>
 </div>
