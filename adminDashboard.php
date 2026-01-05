@@ -4,7 +4,8 @@ include 'adminLayout.php';
 ?>
 <!-- include your additional css file here, delete if you no need -->
 <style>
-    <?php include 'admin.css'; ?>
+    <?php include 'admin.css'; 
+    include 'adminDashboard.css';?>
     #Dashboard {
         color: white;
         background-color: #1e88e5;
