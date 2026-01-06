@@ -1,7 +1,7 @@
 <?php
 $title = "Modify Reservation";
 include 'adminLayout.php';
-include 'setup.php';
+include 'FKParkConnection.php';
 
 if (empty($_GET['id'])) {
     header("Location: list_reservation.php");

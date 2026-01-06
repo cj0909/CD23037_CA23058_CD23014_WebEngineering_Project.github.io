@@ -1,7 +1,7 @@
 <?php
 $title = "Parking Space List";
 include 'adminLayout.php';
-include 'setup.php';
+include 'FKParkConnection.php';
 include 'create_parkspace.php';
 
 $stmt = $link->query("SELECT * FROM parking_spaces ORDER BY CAST(SUBSTRING(spaceID, 2) AS UNSIGNED) ASC");

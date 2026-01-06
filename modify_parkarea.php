@@ -1,7 +1,7 @@
 <?php
 $title = "Modify Parking Area";
 include 'adminLayout.php';
-include 'setup.php';
+include 'FKParkConnection.php';
 
 $id_to_edit = mysqli_real_escape_string($link, $_GET['id'] ?? '');
 

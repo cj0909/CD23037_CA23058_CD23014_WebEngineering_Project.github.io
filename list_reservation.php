@@ -1,7 +1,7 @@
 <?php
 $title = "Reservation List";
 include 'adminLayout.php';
-include 'setup.php';
+include 'FKParkConnection.php';
 
 $sql = "SELECT * FROM parking_area_status";
 $result = mysqli_query($link, $sql);
