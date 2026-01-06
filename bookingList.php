@@ -79,29 +79,14 @@ include 'studLayout.php';
                             </div>
                             <div class="modal-body" style="text-align: center; padding: 30px;" width="100%">
                                 <?php
-                                    $plate = $row2['vehPlate'] ?? 'N/A';
-                                    $type = $row2['vehType'] ?? 'N/A';
-                                    $qrData = "Booking: $id | Plate: $plate | Space: " . $row['spaceID'] . " | Date: " . $row['date'];
-                                    $qrURL = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=" . urlencode($qrData);
+                                    $baseURL = "http://10.62.87.58/Project/WebEngineering/bookQR.php";
+                                    $qrData = $baseURL . "?id=" . $id;
+                                    $qrURL = "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" . urlencode($qrData);
                                 ?>
                                 <div style="background: white; border: 1px solid white; display: inline-block; padding: 10px; margin-bottom: 20px;">
                                     <img src="<?php echo $qrURL; ?>" alt="QR Code">
                                 </div>
-                                <div>
-                                    <h4>Space ID:</h4> <?php echo $row['spaceID']; ?>
-                                    <h4>Date:</h4> <?php echo $row['date']; ?>
-                                    <h4>Start Time:</h4> <?php echo $row['startingTime']; ?>
-                                    <h4>Duration:</h4> <?php echo (int)substr($row['duration'], 0, 2); ?> hours
-                                    <h4>End Time:</h4> 
-                                    <?php 
-                                        $start = $row['startingTime'];
-                                        $duration = (int)substr($row['duration'], 0, 2);
-                                        $endTime = date('H:i:s', strtotime("+$duration hours", strtotime($start)));
-                                        echo $endTime; 
-                                    ?><br>
-                                    <h4>Vehicle Plate:</h4> <?php echo $plate; ?>
-                                    <h4>Type:</h4> <?php echo $type; ?>
-                                </div>
+                                <p>Scan this QR code to view your booking details.</p>
                                 <div class="modal-footer">
                                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                                 </div>
@@ -126,21 +111,23 @@ include 'studLayout.php';
                                         <h4>Space ID</h4>
                                         <input type="text" name="spaceID" value="<?php echo $row['spaceID']; ?>" readonly class="inputStyle">                          
                                         <h4>Duration (hours)</h4>
+                                        <?php $dDuration = (int)substr($row['duration'], 0, 2); ?>
                                         <select name="duration" id="duration" class="inputStyle">
-                                            <option value="1">1 hour</option>
-                                            <option value="2">2 hours</option>
-                                            <option value="3">3 hours</option>
-                                            <option value="4">4 hours</option>
-                                            <option value="5">5 hours</option>
+                                            <option value="1" <?php echo ($dDuration == 1) ? 'selected' : ''; ?>>1 hour</option>
+                                            <option value="2" <?php echo ($dDuration == 2) ? 'selected' : ''; ?>>2 hours</option>
+                                            <option value="3" <?php echo ($dDuration == 3) ? 'selected' : ''; ?>>3 hours</option>
+                                            <option value="4" <?php echo ($dDuration == 4) ? 'selected' : ''; ?>>4 hours</option>
+                                            <option value="5" <?php echo ($dDuration == 5) ? 'selected' : ''; ?>>5 hours</option>
                                         </select>
                                         <h4>Starting Time (HHMM)</h4>
-                                        <input type="text" name="time" value="<?php echo substr($row['startingTime'], 0, 2) . substr($row['startingTime'], 3, 2); ?>" required class="inputStyle">
+                                        <?php $dTime = date("H:i", strtotime($row['startingTime'])); ?>
+                                        <input type="text" name="time" value="<?php echo $dTime; ?>" required class="inputStyle">
                                         <h4>Date (DDMMYYYY)</h4>
                                         <input type="text" name="day" value="<?php echo substr($row['date'], 8, 2); ?>" required class="inputShortStyle">
                                         <input type="text" name="month" value="<?php echo substr($row['date'], 5, 2); ?>" required class="inputShortStyle">
                                         <input type="text" name="year" value="<?php echo substr($row['date'], 0, 4); ?>" required class="inputMediumStyle">
                                         <h4>Vehicle Plate</h4>
-                                        <select name="vehID" id="vehID" required class="inputStyle">
+                                        <select name="vehID" id="vehIDDisplay" disabled class="inputStyle">
                                             <option value="">-- Choose your vehicle --</option>
                                             <?php
                                             $sql_v = "SELECT vehID, vehPlate FROM vehicle WHERE userID = ?";
@@ -155,6 +142,7 @@ include 'studLayout.php';
                                             }
                                             ?>
                                         </select>
+                                        <input type="hidden" name="vehID" value="<?php echo $row['vehID']; ?>">
                                         
                                         <div style='text-align:end'>
                                             <input type="hidden" name="redirect" value="<?php echo $_SERVER['REQUEST_URI']; ?>"> 
