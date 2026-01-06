@@ -14,15 +14,21 @@ if (isset($_GET['id'])){
     
     if ($row = $result->fetch_assoc()) {
         $spaceID = $row['spaceID'];
+        $areaID = $row['areaID'];
+
+        $sql_qr = "DELETE FROM bookqr WHERE bookingID = ?";
+        $stmt_qr = $conn->prepare($sql_qr);
+        $stmt_qr->bind_param("s", $bookingID);
+        $stmt_qr->execute();
 
         $sql_delete = "DELETE FROM booking WHERE bookingID = ?";
         $stmt2 = $conn->prepare($sql_delete);
         $stmt2->bind_param("s", $bookingID);
 
         if ($stmt2->execute()) {
-            $updateSql = "UPDATE parking_spaces SET spaceStatus = 'Empty' WHERE spaceID = ?";
-            $stmt3 = $conn->prepare($updateSql);
-            $stmt3->bind_param("s", $spaceID);
+            $sql_update = "UPDATE parking_spaces SET spaceStatus = 'Empty' WHERE spaceID = ? AND areaID = ?";
+            $stmt3 = $conn->prepare($sql_update);
+            $stmt3->bind_param("ss", $spaceID, $areaID);
             $stmt3->execute();
 
             echo "<script>alert('Booking is successfully deleted'); window.location.href='bookingList.php';</script>";
