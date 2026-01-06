@@ -11,7 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $spaceStatus = "Occupied";
         $userID = $_POST['userID'];
 
-        $stmt = $link->prepare("UPDATE parking_spaces SET spaceStatus = ?, parkDuration = ?, expiryTime = ?, userID = ? WHERE spaceID = ?");
+        $stmt = $conn->prepare("UPDATE parking_spaces SET spaceStatus = ?, parkDuration = ?, expiryTime = ?, userID = ? WHERE spaceID = ?");
         $stmt->bind_param("sisss", $spaceStatus, $parkDuration, $expiryTime, $userID, $spaceID);
 
         if ($stmt->execute()) {
@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $spaceStatus = "Empty";
         $userID = null;
 
-        $stmt = $link->prepare("UPDATE parking_spaces SET spaceStatus = ?, parkDuration = ?, expiryTime = ?, userID = ? WHERE spaceID = ?");
+        $stmt = $conn->prepare("UPDATE parking_spaces SET spaceStatus = ?, parkDuration = ?, expiryTime = ?, userID = ? WHERE spaceID = ?");
         $stmt->bind_param("sisss", $spaceStatus, $parkDuration, $expiryTime, $userID, $spaceID);
 
         if ($stmt->execute()) {

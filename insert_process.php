@@ -10,7 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $num          = $_POST['areaNum'];
         $availability = $_POST['availability'];
 
-        $stmt = $link -> prepare("INSERT INTO parking_areas (areaID, `availability`, spaceNum) VALUES (?, ?, ?)");
+        $stmt = $conn -> prepare("INSERT INTO parking_areas (areaID, `availability`, spaceNum) VALUES (?, ?, ?)");
 
         $stmt -> bind_param("sii", $id, $availability, $num);
 
@@ -38,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $areaStatus = $_POST['areaStatus'];
         $eventID = !empty($_POST['eventID']) ? $_POST['eventID'] : null;
 
-        $stmt = $link -> prepare("INSERT INTO parking_area_status (areaID, userID, startDate, endDate, areaStatus, eventID) VALUES (?, ?, ?, ?, ?, ?)");
+        $stmt = $conn -> prepare("INSERT INTO parking_area_status (areaID, userID, startDate, endDate, areaStatus, eventID) VALUES (?, ?, ?, ?, ?, ?)");
 
         $stmt -> bind_param("ssssss", $areaID, $userID, $startDate, $endDate, $areaStatus, $eventID);
 
@@ -63,4 +63,4 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     header("Location: adminDashboard.php");
     exit();
 }
-mysqli_close($link);
+mysqli_close($conn);

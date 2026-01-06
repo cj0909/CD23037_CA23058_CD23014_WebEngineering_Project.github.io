@@ -4,7 +4,7 @@ include 'adminLayout.php';
 include 'FKParkConnection.php';
 include 'create_parkspace.php';
 
-$stmt = $link->query("SELECT * FROM parking_spaces ORDER BY CAST(SUBSTRING(spaceID, 2) AS UNSIGNED) ASC");
+$stmt = $conn->query("SELECT * FROM parking_spaces ORDER BY CAST(SUBSTRING(spaceID, 2) AS UNSIGNED) ASC");
 
 ?>
 
@@ -51,6 +51,6 @@ $stmt = $link->query("SELECT * FROM parking_spaces ORDER BY CAST(SUBSTRING(space
     </div>
 </div>
 </body>
-<? mysqli_close($link); ?>
+<? mysqli_close($conn); ?>
 
 </html>

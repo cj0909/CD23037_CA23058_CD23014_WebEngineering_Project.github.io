@@ -1,14 +1,14 @@
 <?php
 
 //get all parking areas
-$resAreas = $link->query("SELECT areaID, spaceNum FROM parking_areas");
+$resAreas = $conn->query("SELECT areaID, spaceNum FROM parking_areas");
 
 while ($area = $resAreas->fetch_assoc()) {
     $currentArea = $area['areaID'];
     $capacity = $area['spaceNum'];
 
     //get parking space count according to areaID
-    $stmtCount = $link->prepare("SELECT COUNT(*) as currentCount FROM parking_spaces WHERE areaID = ?");
+    $stmtCount = $conn->prepare("SELECT COUNT(*) as currentCount FROM parking_spaces WHERE areaID = ?");
     $stmtCount->bind_param("s", $currentArea);
     $stmtCount->execute();
     $currentCount = $stmtCount->get_result()->fetch_assoc()['currentCount'];
@@ -20,12 +20,12 @@ while ($area = $resAreas->fetch_assoc()) {
 
         //generate spaceID
         //in MySQL, first index start with 1 not 0, hence why SUBSTRING(SpaceID, 2)
-        $resLast = $link->query("SELECT spaceID FROM parking_spaces ORDER BY CAST(SUBSTRING(spaceID, 2) AS UNSIGNED) DESC LIMIT 1");
+        $resLast = $conn->query("SELECT spaceID FROM parking_spaces ORDER BY CAST(SUBSTRING(spaceID, 2) AS UNSIGNED) DESC LIMIT 1");
         $lastRow = $resLast->fetch_assoc();
 
         $nextNum = (!$lastRow) ? 1 : (int)substr($lastRow['spaceID'], 1) + 1;
 
-        $stmtInsert = $link->prepare("INSERT INTO parking_spaces (spaceID, spaceStatus, parkDuration, expiryTime, parkQR, userID, areaID) VALUES (?, ?, ?, ?, ?, ?, ?)");
+        $stmtInsert = $conn->prepare("INSERT INTO parking_spaces (spaceID, spaceStatus, parkDuration, expiryTime, parkQR, userID, areaID) VALUES (?, ?, ?, ?, ?, ?, ?)");
 
         for ($i = 0; $i < $needed; $i++) {
             //generate spaceID

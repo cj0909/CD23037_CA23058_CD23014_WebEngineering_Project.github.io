@@ -10,7 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         } else {
             $areaID = $_POST['areaID'];
 
-            $stmt = $link->prepare("DELETE FROM parking_areas WHERE areaID = ?");
+            $stmt = $conn->prepare("DELETE FROM parking_areas WHERE areaID = ?");
             $stmt->bind_param("s", $areaID);
 
             if ($stmt->execute()) {
@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         } else {
             $reservationID = $_POST['reservationID'];
 
-            $stmt = $link->prepare("DELETE FROM parking_area_status WHERE reservationID = ?");
+            $stmt = $conn->prepare("DELETE FROM parking_area_status WHERE reservationID = ?");
             $stmt->bind_param("s", $reservationID);
 
             if ($stmt->execute()) {
@@ -69,4 +69,4 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     header("Location = 'adminDashboard.php");
     exit();
 }
-mysqli_close($link);
+mysqli_close($conn);

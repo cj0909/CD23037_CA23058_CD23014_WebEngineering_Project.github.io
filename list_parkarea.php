@@ -4,7 +4,7 @@ include 'adminLayout.php';
 include 'FKParkConnection.php';
 
 $sql = "SELECT * FROM parking_areas";
-$result = mysqli_query($link, $sql);
+$result = mysqli_query($conn, $sql);
 ?>
 
 <style>
@@ -43,6 +43,6 @@ $result = mysqli_query($link, $sql);
     <?php } ?>
 </main>
 </body>
-<? mysqli_close($link); ?>
+<? mysqli_close($conn); ?>
 
 </html>

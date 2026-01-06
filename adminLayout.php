@@ -15,7 +15,6 @@ if ($_SESSION["Login"] != "YES") {
 <body>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
     <header>
-        <?php include 'check_reservation.php' ?>
         <div id="topLeft">
             <img src="imageLib/umplogo.png" alt="UMPSA logo" id="logo">
             <h1>FKPark</h1>
@@ -48,10 +47,10 @@ if ($_SESSION["Login"] != "YES") {
             </div>
             <a class="menu expand">Parking Area  <img src="imageLib/down.png" width="10px"></a>
             <div class="submenuGrp">
-                <a class="submenu">Register Parking Area</a>
-                <a class="submenu">View/Modify Parking Area</a>
-                <a class="submenu">Reserve Parking Area</a>
-                <a class="submenu">View Parking Space</a>
+                <a class="submenu" href="reg_parkarea.php">Register Parking Area</a>
+                <a class="submenu" href="list_parkarea.php">View/Modify Parking Area</a>
+                <a class="submenu" href="list_reservation.php">Reserve Parking Area</a>
+                <a class="submenu"href="list_parkspace.php">View Parking Space</a>
             </div>
             <a class="menu">Event</a>
             <script>

@@ -39,6 +39,6 @@ include 'FKParkConnection.php';
     </form>
 </main>
 </body>
-<? mysqli_close($link); ?>
+<? mysqli_close($conn); ?>
 
 </html>

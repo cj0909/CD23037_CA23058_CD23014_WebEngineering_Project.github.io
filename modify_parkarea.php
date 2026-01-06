@@ -3,10 +3,10 @@ $title = "Modify Parking Area";
 include 'adminLayout.php';
 include 'FKParkConnection.php';
 
-$id_to_edit = mysqli_real_escape_string($link, $_GET['id'] ?? '');
+$id_to_edit = mysqli_real_escape_string($conn, $_GET['id'] ?? '');
 
 $sql = "SELECT * FROM parking_areas WHERE areaID='$id_to_edit'";
-$rs = mysqli_query($link, $sql);
+$rs = mysqli_query($conn, $sql);
 $data = mysqli_fetch_assoc($rs);
 
 if (!$data) {
@@ -57,6 +57,6 @@ if (!$data) {
     </div>
 </div>
 </body>
-<? mysqli_close($link); ?>
+<? mysqli_close($conn); ?>
 
 </html>

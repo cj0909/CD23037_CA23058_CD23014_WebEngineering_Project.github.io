@@ -13,7 +13,7 @@ include 'FKParkConnection.php';
         <input type="hidden" name="source_page" value="register_parkarea">
         <?php 
         $sql = "SELECT * FROM parking_areas ORDER BY CAST(SUBSTRING(areaID, 2) AS UNSIGNED) DESC LIMIT 1";
-        $rs = mysqli_query($link, $sql);
+        $rs = mysqli_query($conn, $sql);
         $row = mysqli_fetch_assoc($rs);
 
         if ($row === NULL){
@@ -46,6 +46,6 @@ include 'FKParkConnection.php';
     </form>
 </main>
 </body>
-<? mysqli_close($link); ?>
+<? mysqli_close($conn); ?>
 
 </html>

@@ -10,7 +10,7 @@ if (empty($_GET['id'])) {
 
 $id_to_edit = $_GET['id'];
 
-$stmt = $link->prepare("SELECT * FROM parking_spaces WHERE spaceID = ?");
+$stmt = $conn->prepare("SELECT * FROM parking_spaces WHERE spaceID = ?");
 $stmt->bind_param("s", $id_to_edit);
 $stmt->execute();
 $data = $stmt -> get_result() -> fetch_assoc();
@@ -112,6 +112,6 @@ if (!$data) {
     <?php } ?>
 </main>
 </body>
-<? mysqli_close($link); ?>
+<? mysqli_close($conn); ?>
 
 </html>
