@@ -12,6 +12,7 @@ while ($res = $occupiedAreas->fetch_assoc()) {
 
     // Set all spaces in this area to Occupied
     $link->query("UPDATE parking_areas SET `availability` = 0 WHERE areaID = '$areaID' AND `availability` != 0");
+    $link->query("UPDATE parking_area_status SET areaStatus = 'OnGoing' WHERE areaID = '$areaID' AND areaStatus != 'OnGoing'");
     $link->query("UPDATE parking_spaces SET spaceStatus = 'Occupied' WHERE areaID = '$areaID' AND spaceStatus != 'Occupied'");
 }
 
@@ -23,5 +24,6 @@ while ($res = $expiredReservations->fetch_assoc()) {
 
     // Set spaces back to Empty
     $link->query("UPDATE parking_areas SET `availability` = 1 WHERE areaID = '$areaID' AND `availability` != 1");
+    $link->query("UPDATE parking_area_status SET areaStatus = 'Completed' WHERE areaID = '$areaID' AND areaStatus != 'Completed'");
     $link->query("UPDATE parking_spaces SET spaceStatus = 'Empty' WHERE areaID = '$areaID' AND spaceStatus = 'Occupied'");
 }
