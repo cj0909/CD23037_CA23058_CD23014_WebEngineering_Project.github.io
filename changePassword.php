@@ -45,7 +45,7 @@
 <?php
 if (isset($_POST['currentPassword']))
 {
-    if ($_POST['currentPassword'] == $_SESSION['userPassword']) {
+    if ($_POST['currentPassword'] == MD5($_SESSION['userPassword'])) {
         echo '
         <script>
             document.getElementById("step1").style.display = "none";
@@ -64,7 +64,7 @@ if (isset($_POST['currentPassword']))
 if (isset($_POST['newPassword']) && isset($_POST['repeatPassword'])) {
     if ($_POST['newPassword'] === $_POST['repeatPassword']) {
         include 'FKParkConnection.php';
-        $newPassword = $_POST['newPassword'];
+        $newPassword = MD5($_POST['newPassword']);
         $sql = "UPDATE user SET userPassword=? WHERE userID=?";
         $stmt = $conn->prepare($sql);
         $stmt->bind_param("ss", $newPassword, $_SESSION["userID"]);
