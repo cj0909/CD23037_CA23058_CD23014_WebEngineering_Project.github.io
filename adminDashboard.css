@@ -1,0 +1,39 @@
+.dashboard {
+    font-size: 50px;
+    margin-bottom: 50px;
+}
+
+.dashboard-container {
+    display: flex;
+    flex-direction: row;
+    margin-top: 30px;
+}
+
+.number-container{
+    display: flex;
+    align-items: center;
+    padding: 10px 40px 20px 40px;
+    border: 2px solid rgba(104, 104, 104, 0.7);
+    border-radius: 20px;
+    flex-direction: column;
+    flex: 1 1 0;
+    margin-right: 50px;
+}
+
+#con1 {
+    background-color: rgb(153, 233, 153);
+}
+
+#con2 {
+    background-color: rgb(225, 233, 153);
+}
+
+.desc {
+    justify-content: center;
+}
+
+.number {
+    justify-content: center;
+    margin: 0;
+    font-size: 35px;
+}
