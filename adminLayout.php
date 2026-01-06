@@ -1,8 +1,8 @@
 <?php 
-// session_start(); 
-// if ($_SESSION["Login"] != "YES") {
-//     header("Location: login.php");
-// }
+session_start(); 
+if ($_SESSION["Login"] != "YES") {
+    header("Location: login.php");
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -23,11 +23,6 @@
             <table>
                 <tr>
                     <th rowspan="2" class="avatar">
-                        <!-- <?php
-                        echo strtoupper(substr($_SESSION["userName"], 0, 1));
-                        ?>
-                    </th>
-                    <td><?php echo $_SESSION["userName"];?></td> -->
                     <th rowspan="2"><a href="logout.php"><img src="imageLib/log-out.png" width="20px"></a></th>
                 </tr>
                 <tr>
@@ -70,9 +65,3 @@
                 }
             </script>
         </div>
-        <!-- <main>
-            <h1>Your content here</h1>
-        </main>
-    </div>
-</body>
-</html> -->
