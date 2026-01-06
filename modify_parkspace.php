@@ -55,6 +55,33 @@ if (!$data) {
             <button class="minor-button" onclick="history.back()" type="button">Cancel</button>
         </div>
     </form>
+    <?php } else if (empty($data['userID']) && $data['spaceStatus'] === "occupied"){ ?>
+        <form action="change_parking.php" method="post" class="form-container">
+        <input type="hidden" name="source_page" value="start_parking">
+        <input type="hidden" name="userID" value="AD01">
+        <table>
+            <tr>
+                <td><b><label for="a" class="label">Space ID</label></b></td>
+                <td><input class="input-container" type="text" name="spaceID" id="a" value="<?= htmlspecialchars($data['spaceID']) ?>" readonly></td>
+            </tr>
+            <tr>
+                <td><b><label for="b" class="label">Parking Space Status</label></b></td>
+                <td><input class="input-container" type="text" name="spaceStatus" id="b" value="<?= htmlspecialchars($data['spaceStatus']) ?>" readonly></td>
+            </tr>
+            <tr>
+                <td><b><label for="c" class="label">Parking Duration (minutes)</label></b></td>
+                <td><input class="input-container" type="number" name="parkDuration" id="c" value="<?= htmlspecialchars($data['parkDuration']) ?>" required></td>
+            </tr>
+            <tr>
+                <td><b><label for="d" class="label">Parking QR Code</label></b></td>
+                <td><img id= "d" src="<?= $data['parkQR'] ?>" alt="parkQR"></td>
+            </tr>
+        </table>
+        <div class="button-container">
+            <button class="major-button" type="submit" disabled>Start Parking</button>
+            <button class="minor-button" onclick="history.back()" type="button">Cancel</button>
+        </div>
+    </form>
     <?php } else { ?>
         <form action="change_parking.php" method="post" class="form-container">
         <input type="hidden" name="source_page" value="end_parking">

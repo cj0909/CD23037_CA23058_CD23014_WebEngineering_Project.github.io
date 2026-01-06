@@ -14,6 +14,7 @@
 </head>
 <body>
     <header>
+        <?php include 'check_reservation.php' ?>
         <div id="topLeft">
             <img src="imageLib/umplogo.png" alt="UMPSA logo" id="logo">
             <h1>FKPark</h1>
