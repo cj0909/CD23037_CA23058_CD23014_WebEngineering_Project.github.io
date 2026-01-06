@@ -1,8 +1,8 @@
 <?php 
-// session_start(); 
-// if ($_SESSION["Login"] != "YES") {
-//     header("Location: login.php");
-// }
+session_start(); 
+if ($_SESSION["Login"] != "YES") {
+    header("Location: login.php");
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -71,9 +71,3 @@
                 }
             </script>
         </div>
-        <!-- <main>
-            <h1>Your content here</h1>
-        </main>
-    </div>
-</body>
-</html> -->
