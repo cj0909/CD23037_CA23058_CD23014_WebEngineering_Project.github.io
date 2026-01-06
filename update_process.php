@@ -1,5 +1,5 @@
 <?php
-include 'setup.php';
+include 'FKParkConnection.php';
 
 //check if the form is actually submited
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {

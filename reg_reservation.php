@@ -1,7 +1,7 @@
 <?php
 $title = "Register Reservation";
 include 'adminLayout.php';
-include 'setup.php';
+include 'FKParkConnection.php';
 ?>
 <style>
     <?php include 'parkarea.css'; ?>

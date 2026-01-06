@@ -1,7 +1,7 @@
 <?php
 $title = "Parking Area List";
 include 'adminLayout.php';
-include 'setup.php';
+include 'FKParkConnection.php';
 
 $sql = "SELECT * FROM parking_areas";
 $result = mysqli_query($link, $sql);
