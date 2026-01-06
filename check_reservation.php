@@ -1,11 +1,12 @@
 <?php
-
 include 'FKParkConnection.php';
 
-$now = date("Y-m-d H:i:s");
+// Change this to DATE only (YYYY-MM-DD)
+$today = date("Y-m-d");
 
-// 1. Find areas that SHOULD be occupied (Now is between start and end)
-$occupiedAreas = $link->query("SELECT areaID FROM parking_area_status WHERE '$now' >= startDate AND '$now' <= endDate");
+// 1. Find areas that SHOULD be occupied 
+// We check if today is between or equal to start and end dates
+$occupiedAreas = $link->query("SELECT areaID FROM parking_area_status WHERE '$today' >= startDate AND '$today' <= endDate");
 
 while ($res = $occupiedAreas->fetch_assoc()) {
     $areaID = $res['areaID'];
@@ -16,8 +17,8 @@ while ($res = $occupiedAreas->fetch_assoc()) {
     $link->query("UPDATE parking_spaces SET spaceStatus = 'Occupied' WHERE areaID = '$areaID' AND spaceStatus != 'Occupied'");
 }
 
-// 2. Find areas that SHOULD be released (Now is past the end date)
-$expiredReservations = $link->query("SELECT areaID FROM parking_area_status WHERE '$now' > endDate");
+// 2. Find areas that SHOULD be released (Today is strictly after the end date)
+$expiredReservations = $link->query("SELECT areaID FROM parking_area_status WHERE '$today' > endDate");
 
 while ($res = $expiredReservations->fetch_assoc()) {
     $areaID = $res['areaID'];
@@ -27,3 +28,4 @@ while ($res = $expiredReservations->fetch_assoc()) {
     $link->query("UPDATE parking_area_status SET areaStatus = 'Completed' WHERE areaID = '$areaID' AND areaStatus != 'Completed'");
     $link->query("UPDATE parking_spaces SET spaceStatus = 'Empty' WHERE areaID = '$areaID' AND spaceStatus = 'Occupied'");
 }
+?>
