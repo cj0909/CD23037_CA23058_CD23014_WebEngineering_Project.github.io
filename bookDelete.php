@@ -6,7 +6,7 @@ if (isset($_GET['id'])){
     $bookingID = $_GET['id'];
     $userID = $_SESSION['userID'];
 
-    $sql_space = "SELECT spaceID FROM booking WHERE bookingID = ? AND userID = ?";
+    $sql_space = "SELECT spaceID, areaID FROM booking WHERE bookingID = ? AND userID = ?";
     $stmt1 = $conn->prepare($sql_space);
     $stmt1->bind_param("ss", $bookingID, $userID);
     $stmt1->execute();
