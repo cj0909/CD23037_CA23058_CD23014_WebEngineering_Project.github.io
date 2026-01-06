@@ -29,8 +29,8 @@ if (!$data) {
 <main class="main">
     <p class="title">Parking Space</p>
     <?php if(empty($data['userID']) && $data['spaceStatus'] === "Empty"){ ?>
-    <form action="start_parking.php" method="post" class="form-container">
-        <input type="hidden" name="source_page" value="parking_space">
+    <form action="change_parking.php" method="post" class="form-container">
+        <input type="hidden" name="source_page" value="start_parking">
         <input type="hidden" name="userID" value="AD01">
         <table>
             <tr>
@@ -56,8 +56,8 @@ if (!$data) {
         </div>
     </form>
     <?php } else { ?>
-        <form action="cancel_parking.php" method="post" class="form-container">
-        <input type="hidden" name="source_page" value="parking_space">
+        <form action="change_parking.php" method="post" class="form-container">
+        <input type="hidden" name="source_page" value="end_parking">
         <input type="hidden" name="userID" value="AD01">
         <table>
             <tr>
