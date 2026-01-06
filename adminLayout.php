@@ -15,6 +15,7 @@ if ($_SESSION["Login"] != "YES") {
 <body>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
     <header>
+        <?php include'check_reservation.php' ?>
         <div id="topLeft">
             <img src="imageLib/umplogo.png" alt="UMPSA logo" id="logo">
             <h1>FKPark</h1>

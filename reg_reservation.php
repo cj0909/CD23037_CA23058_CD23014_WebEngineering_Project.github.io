@@ -11,7 +11,7 @@ include 'FKParkConnection.php';
     <p class="title">New Reservation</p>
     <form action="insert_process.php" method="post" class="form-container">
         <input type="hidden" name="source_page" value="register_reservation">
-        <input type="hidden" name="userID" value="AD01">
+        <input type="hidden" name="userID" value="<?= $_SESSION['userID'] ?>">
         <input type="hidden" name="areaStatus" value="Upcoming">
         
         <table>
