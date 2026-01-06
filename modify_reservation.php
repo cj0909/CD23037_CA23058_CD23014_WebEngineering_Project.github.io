@@ -11,10 +11,9 @@ if (empty($_GET['id'])) {
 $id_to_edit = $_GET['id'];
 
 $stmt = $link->prepare("SELECT * FROM parking_area_status WHERE reservationID = ?");
-$stmt->bind_param("s", $id_to_edit);
+$stmt->bind_param("i", $id_to_edit);
 $stmt->execute();
-$result = $stmt->get_result();
-$data = $result->fetch_assoc();
+$data = $stmt -> get_result() -> fetch_assoc();
 
 if (!$data) {
     header("Location: list_reservation.php");

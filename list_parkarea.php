@@ -16,7 +16,7 @@ $result = mysqli_query($link, $sql);
     <?php if (mysqli_num_rows($result) > 0) { ?>
         <div class="list-container">
             <table class="table-container">
-                <tr class="first-list" colspan="3">
+                <tr class="first-list">
                     <td><b>Area ID</b></td>
                     <td><b>Parking Space Number</b></td>
                     <td><b>Availability</b></td>

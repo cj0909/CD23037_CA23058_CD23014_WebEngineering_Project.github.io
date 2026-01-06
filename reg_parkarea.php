@@ -12,7 +12,7 @@ include 'setup.php';
     <form action="insert_process.php" method="post" class="form-container">
         <input type="hidden" name="source_page" value="register_parkarea">
         <?php 
-        $sql = "SELECT * FROM parking_areas ORDER BY areaID DESC LIMIT 1";
+        $sql = "SELECT * FROM parking_areas ORDER BY CAST(SUBSTRING(areaID, 2) AS UNSIGNED) DESC LIMIT 1";
         $rs = mysqli_query($link, $sql);
         $row = mysqli_fetch_assoc($rs);
 
