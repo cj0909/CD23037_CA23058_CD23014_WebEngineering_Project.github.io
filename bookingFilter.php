@@ -2,6 +2,7 @@
 $title = "Booking Filter";
 $current_page = basename($_SERVER['PHP_SELF']);
 include 'studLayout.php';
+include 'FKParkConnection.php';
 ?>
 
 <style>
@@ -31,7 +32,18 @@ include 'studLayout.php';
                         <th>
                             <label for="area">Area</label>
                         </th>
-                        <td><input type="text" name="area" id="area" placeholder="A1" required class="inputStyle"></td>
+                        <td>
+                            <select name="areaID" id="areaID" required class="inputStyle">
+                                <option value="">-- Choose area --</option>
+                                <?php
+                                $sql_a = "SELECT areaID FROM parking_areas WHERE availability = 1";
+                                $result_a = $conn->query($sql_a);
+                                while ($row_a = $result_a->fetch_assoc()) {
+                                    echo "<option value='".$row_a['areaID']."'>".$row_a['areaID']."</option>";
+                                }
+                                ?>
+                            </select>
+                        </td>
                     </tr>
                     <tr>
                         <th>
@@ -54,6 +66,7 @@ include 'studLayout.php';
                             <label for="duration">Duration</label>
                         </th>
                         <td><select name="duration" id="duration" class="inputStyle">
+                            <option value="">-- Choose duration --</option>
                             <option value="1">1 hour</option>
                             <option value="2">2 hours</option>
                             <option value="3">3 hours</option>
@@ -67,7 +80,6 @@ include 'studLayout.php';
                             <select name="vehID" id="vehID" required class="inputStyle">
                                 <option value="">-- Choose your vehicle --</option>
                                 <?php
-                                include 'FKParkConnection.php';
                                 $sql_v = "SELECT vehID, vehPlate, vehType FROM vehicle WHERE userID = ?";
                                 $stmt_v = $conn->prepare($sql_v);
                                 $stmt_v->bind_param("s", $_SESSION['userID']);

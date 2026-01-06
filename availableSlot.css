@@ -7,7 +7,7 @@
 }
 .slotGrid {
     display: grid;
-    grid-template-columns: repeat(12, 1fr);
+    grid-template-columns: repeat(10, 1fr);
     gap: 5px;
 }
 .slot {
@@ -21,8 +21,11 @@
 }
 .slot input { display: none; }
 
-.slot.unavailable { background-color: #ff0000; color: white; cursor: not-allowed; }
-.slot.closed { background-color: #cccccc; cursor: not-allowed; }
+.slot.unavailable { 
+    background-color: #ff0000; 
+    color: white; 
+    cursor: not-allowed; 
+}
 
 .slot input:checked + span {
     background-color: #00ff00;
