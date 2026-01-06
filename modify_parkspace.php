@@ -31,7 +31,7 @@ if (!$data) {
     <?php if(empty($data['userID']) && $data['spaceStatus'] === "Empty"){ ?>
     <form action="change_parking.php" method="post" class="form-container">
         <input type="hidden" name="source_page" value="start_parking">
-        <input type="hidden" name="userID" value="<?php $_SESSION['userID'] ?>">
+        <input type="hidden" name="userID" value="<?= $_SESSION['userID']; ?>">
         <table>
             <tr>
                 <td><b><label for="a" class="label">Space ID</label></b></td>
