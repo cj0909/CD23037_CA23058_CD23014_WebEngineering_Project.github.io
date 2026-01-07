@@ -33,19 +33,30 @@ include 'studLayout.php';
             <div class="slotOutsideBorder">
                 <div class="slotGrid">
                     <?php 
-                    for($i=1; $i<=36; $i++) {
-                        $slotID = sprintf("S%02d", $i);
-                        $status = "available";
-                        if(in_array($i, [5, 13, 15, 21])) $status = "unavailable";
-                        if(in_array($i, [25, 26, 27])) $status = "closed";
+                    include 'FKParkConnection.php';
+                    $selectedSlot = isset($_GET['areaID']) ? $_GET['areaID'] : 'A1';
 
-                        $disabled = "";
-                        if ($status != 'available') {
-                            $disabled = "disabled";
+                    $sql = "SELECT spaceID, spaceStatus FROM parking_spaces WHERE areaID = ? ORDER BY CAST(SUBSTRING(spaceID, 2) AS UNSIGNED) ASC LIMIT 999 OFFSET 10";
+                    $stmt = $conn->prepare($sql);
+                    
+                    $stmt->bind_param("s", $selectedSlot);
+                    $stmt->execute();
+                    $res = $stmt->get_result();
+
+                    while ($row = $res->fetch_assoc()) {
+                        $slotID = $row['spaceID'];
+                        $slotStatus = strtolower($row['spaceStatus']);
+
+                        if(strcasecmp($slotStatus, 'empty') == 0) {
+                            $status = 'available';
+                            $disabledSlot = "";
+                        } else {
+                            $status = 'unavailable';
+                            $disabledSlot = "disabled";
                         }
 
                         echo "<label class='slot $status'>";
-                        echo "<input type='radio' name='selectedSlot' value='$slotID' $disabled required>";
+                        echo "<input type='radio' name='selectedSlot' value='$slotID' $disabledSlot required>";
                         echo "<span>$slotID</span>";
                         echo "</label>";
                     }

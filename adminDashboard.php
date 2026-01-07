@@ -29,6 +29,10 @@ include 'adminLayout.php';
     $sql_totalSpace = 'SELECT COUNT(*) as total FROM parking_spaces';
     $stmt = $conn->query($sql_totalSpace);
     $totalSpace = $stmt->fetch_assoc();
+
+    $sql_totalBooking = 'SELECT COUNT(*) as total FROM booking';
+    $stmt = $conn->query($sql_totalBooking);
+    $totalBooking = $stmt->fetch_assoc();
     ?>
 
     <script
@@ -64,6 +68,15 @@ include 'adminLayout.php';
     }
     // echo json_encode($program);
     // echo json_encode($totalPie);
+
+    $sql_booking = "SELECT MONTHNAME(date) as month, COUNT(*) as total FROM booking GROUP BY MONTH(date) ORDER BY date ASC";
+    $result_booking = $conn->query($sql_booking);
+    $monthBooking = [];
+    $totalBarBooking = [];
+    while ($row = $result_booking->fetch_assoc()) {
+        array_push($monthBooking, $row["month"]);
+        array_push($totalBarBooking, $row["total"]);
+    }
     ?>
 
     <div class="dashboard-container">
@@ -94,6 +107,16 @@ include 'adminLayout.php';
         <div class="number-container">
             <p class="desc">Frequency For Types Of Parking Duration</p>
             <canvas id="pieChart"></canvas>
+        </div>
+    </div>
+    <div class="dashboard-container" style="margin-bottom: 50px;">
+        <div class="number-container">
+            <p class="desc">Total Booking</p>
+            <p class="number"><?= $totalBooking['total']?></p>
+        </div>
+        <div class="number-container">
+            <p class="desc">Total Booking For This Month</p>
+            <canvas id="barChart2"></canvas>
         </div>
     </div>
 
@@ -132,6 +155,31 @@ include 'adminLayout.php';
                     backgroundColor: barColors,
                     data: <?php echo json_encode($totalPie); ?>
                 }]
+            }
+        });
+
+        new Chart("barChart2", {
+            type: "bar",
+            data: {
+                labels: <?php echo json_encode($monthBooking); ?>,
+                datasets: [{
+                    label: 'Reserved Parking Area',
+                    backgroundColor: '#1e88e5',
+                    data: <?php echo json_encode($totalBarBooking); ?>
+                }]
+            },
+            options: {
+                legend: {
+                    display: false
+                },
+                scales: {
+                    yAxes: [{
+                        ticks: {
+                            beginAtZero: true,
+                            precision: 0
+                        }
+                    }]
+                }
             }
         });
     </script>

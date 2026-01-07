@@ -38,7 +38,7 @@ include 'studLayout.php';
                 </tr>
                 <?php
                     include 'FKParkConnection.php';
-                    $sql = "SELECT * FROM booking WHERE userID = ?";
+                    $sql = "SELECT b.*, s.areaID, v.vehPlate, q.qrImagePath FROM booking b JOIN parking_spaces s ON b.spaceID = s.spaceID JOIN vehicle v ON b.vehID = v.vehID LEFT JOIN bookqr q ON b.bookingID = q.bookingID WHERE b.userID = ?";
                     $stmt = $conn->prepare($sql);
                     $stmt->bind_param("s", $_SESSION['userID']);
                     $stmt->execute();
@@ -59,7 +59,7 @@ include 'studLayout.php';
 
                     echo "<tr>";
                     echo "<td>" . $no++ . "</td>";
-                    echo "<td>A1</td>";
+                    echo "<td>" . $row['areaID'] . "</td>";
                     echo "<td>" . $row['spaceID'] . "</td>";
                     echo "<td>" . ($row2['vehPlate'] ?? 'No Plate Found') . "</td>";
                     echo "<td>" . (int)substr($row['duration'], 0, 2) . " hours</td>";
@@ -77,14 +77,9 @@ include 'studLayout.php';
                                 <h1 class="modal-title fs-5">Booking QR - <?php echo $id; ?></h1>
                                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                             </div>
-                            <div class="modal-body" style="text-align: center; padding: 30px;" width="100%">
-                                <?php
-                                    $baseURL = "http://10.62.87.58/Project/WebEngineering/bookQR.php";
-                                    $qrData = $baseURL . "?id=" . $id;
-                                    $qrURL = "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" . urlencode($qrData);
-                                ?>
+                            <div class="modal-body" style="text-align: center; padding: 30px;" width="100%">    
                                 <div style="background: white; border: 1px solid white; display: inline-block; padding: 10px; margin-bottom: 20px;">
-                                    <img src="<?php echo $qrURL; ?>" alt="QR Code">
+                                    <img src="<?php echo $row['qrImagePath']; ?>" alt="QR Code">
                                 </div>
                                 <p>Scan this QR code to view your booking details.</p>
                                 <div class="modal-footer">
