@@ -10,6 +10,7 @@ $result = mysqli_query($conn, $sql);
 <style>
     <?php include 'parkarea.css'; ?>
 </style>
+<script src="filter.js"></script>
 
 <main class="main">
     <p class="title">Parking Area List</p>
@@ -25,7 +26,7 @@ $result = mysqli_query($conn, $sql);
 
     <?php if (mysqli_num_rows($result) > 0) { ?>
         <div class="list-container">
-            <table class="table-container">
+            <table id="table-id" class="table-container">
                 <tr class="first-list">
                     <td><b>Area ID</b></td>
                     <td><b>Parking Space Number</b></td>
