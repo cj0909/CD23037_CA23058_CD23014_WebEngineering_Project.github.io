@@ -13,6 +13,16 @@ $result = mysqli_query($conn, $sql);
 
 <main class="main">
     <p class="title">Parking Area List</p>
+
+    <div class="filter-container">
+        <label for="availFilter"><b>Filter Availability:</b></label>
+        <select id="availFilter" onchange="filterAvailability()" class="input-container" style="width: 200px;">
+            <option value="all">Show All</option>
+            <option value="1">Available (1)</option>
+            <option value="0">Not Available (0)</option>
+        </select>
+    </div>
+
     <?php if (mysqli_num_rows($result) > 0) { ?>
         <div class="list-container">
             <table class="table-container">
@@ -21,12 +31,12 @@ $result = mysqli_query($conn, $sql);
                     <td><b>Parking Space Number</b></td>
                     <td><b>Availability</b></td>
                 </tr>
-                <?php while($row = mysqli_fetch_assoc($result)) { ?>
-                <tr class="member-list" onclick="window.location.href='modify_parkarea.php?id=<?= $row['areaID'] ?>'">
-                    <td><?php echo $row['areaID'] ?></td>
-                    <td><?php echo $row['spaceNum'] ?></td>
-                    <td><?php echo $row['availability'] ?></td>
-                </tr>
+                <?php while ($row = mysqli_fetch_assoc($result)) { ?>
+                    <tr class="member-list" onclick="window.location.href='modify_parkarea.php?id=<?= $row['areaID'] ?>'">
+                        <td><?php echo $row['areaID'] ?></td>
+                        <td><?php echo $row['spaceNum'] ?></td>
+                        <td><?php echo $row['availability'] ?></td>
+                    </tr>
                 <?php } ?>
             </table>
             <div class="button-container">
