@@ -25,6 +25,7 @@ include 'studLayout.php';
                         }
                     ?>">List
                 </a>
+                <input type="text" id="plateSearch" onkeyup="search()" placeholder="Search for plate numbers" style="width: 300px; padding: 5px; margin-bottom: 20px;">
             </div>
 
             <table class="vehRegHisTable">
@@ -158,7 +159,29 @@ include 'studLayout.php';
                 <?php
                     }
                 ?>                                          
-            </table>                   
+            </table> 
+            <script>
+            function search() {
+                let input = document.getElementById("plateSearch");
+                let filter = input.value.toUpperCase();
+                let table = document.getElementsByClassName("vehRegHisTable")[0];
+                let tr = table.getElementsByTagName("tr");
+
+                for (let i = 1; i < tr.length; i++) {
+                    let tdPlateNumber = tr[i].getElementsByTagName("td")[3];   // Plate Number column
+                    
+                    if (tdPlateNumber) {
+                        let txtValuePlateNumber = tdPlateNumber.textContent || tdPlateNumber.innerText;
+
+                        if (txtValuePlateNumber.toUpperCase().indexOf(filter) > -1) {
+                            tr[i].style.display = "";
+                        } else {
+                            tr[i].style.display = "none";
+                        }
+                    }
+                }
+            }
+            </script>                  
         </main>
     </div>               
 </body>
