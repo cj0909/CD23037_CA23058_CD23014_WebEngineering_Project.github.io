@@ -45,7 +45,7 @@
 <?php
 if (isset($_POST['currentPassword']))
 {
-    if ($_POST['currentPassword'] == MD5($_SESSION['userPassword'])) {
+    if (MD5($_POST['currentPassword']) == $_SESSION['userPassword']) {
         echo '
         <script>
             document.getElementById("step1").style.display = "none";
